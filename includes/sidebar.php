@@ -12,13 +12,13 @@
 
         <ul>
 
-            <li class="ativo">
+            <li class="<?= basename($_SERVER['PHP_SELF']) == 'dashboard.php' ? 'ativo' : '' ?>">
                 <a href="dashboard.php">
                     🏠 <span>Início</span>
                 </a>
             </li>
 
-            <li class="menu-link">
+            <li class="<?= basename($_SERVER['PHP_SELF']) == 'eventos.php' ? 'ativo' : '' ?>">
                 <a href="eventos.php">
                     📅 <span>Eventos</span>
                 </a>
@@ -32,8 +32,10 @@
                 </a>
             </li>
 
-            <li>
-                <a href="#">
+            <li class="<?= basename($_SERVER['PHP_SELF']) === 'perfil.php'
+                        ? 'ativo'
+                        : '' ?>">
+                <a href="perfil.php">
                     👤 <span>Perfil</span>
                 </a>
             </li>
