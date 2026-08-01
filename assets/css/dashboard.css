@@ -25,15 +25,21 @@ body{
 
     width:260px;
 
-    background:#b80000da;
-
     min-height:100vh;
+    height:100vh;
+
+    position:fixed;
+    top:0;
+    left:0;
+
+    background:#b80000da;
 
     padding:25px;
 
     display:flex;
-
     flex-direction:column;
+
+    overflow-y:auto;
 
 }
 
@@ -119,7 +125,11 @@ body{
 
     flex:1;
 
+    margin-left:260px;
+
     padding:30px;
+
+    min-width:0;
 
 }
 
@@ -191,7 +201,7 @@ header{
 
     font-size:40px;
 
-    color:#b80000;
+    color:#0d0955;
 
     font-weight:bold;
 

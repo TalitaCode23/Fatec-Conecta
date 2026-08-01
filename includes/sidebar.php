@@ -7,8 +7,8 @@ $perfil = $_SESSION['usuario_perfil'];
     <div class="sidebar-logo">
 
         <img
-            src="../assets/img/logo (2).png"
-            alt="FATEC Conecta">
+             src="/fatec-conecta/assets/img/logo (2).png"
+             alt="FATEC Conecta">
 
     </div>
 
