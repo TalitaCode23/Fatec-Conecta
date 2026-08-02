@@ -440,3 +440,944 @@ transform:scale(1.15);
 
     box-shadow:0 0 0 3px rgba(184,0,0,.08);
 }
+
+.tabela-container{
+    width:100%;
+    overflow-x:auto;
+
+    border-radius:15px;
+
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+
+.tabela-eventos{
+    width:100%;
+    min-width:780px;
+
+    border-collapse:collapse;
+
+    background:#fff;
+}
+
+.tabela-eventos th{
+    padding:16px;
+
+    background:#b80000;
+    color:#fff;
+
+    text-align:left;
+    font-size:13px;
+}
+
+.tabela-eventos td{
+    padding:15px;
+
+    border-bottom:1px solid #eee;
+
+    color:#3e474d;
+    font-size:14px;
+}
+
+.tabela-eventos tbody tr:hover{
+    background:#fafafa;
+}
+
+.nome-evento{
+    color:#30383e;
+}
+
+.tipo-inscricao{
+    display:inline-flex;
+
+    padding:6px 10px;
+
+    border-radius:20px;
+
+    background:#eef0f2;
+    color:#59636a;
+
+    font-size:12px;
+    font-weight:700;
+}
+
+.acoes{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.acao{
+    width:37px;
+    height:37px;
+
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:0;
+
+    border:0;
+    border-radius:9px;
+
+    background:#f1f3f4;
+
+    text-decoration:none;
+    font-size:17px;
+
+    cursor:pointer;
+    transition:.2s;
+}
+
+.acao:hover{
+    transform:translateY(-2px);
+}
+
+.acao.editar:hover{
+    background:#e7efff;
+}
+
+.acao.excluir:hover{
+    background:#fdeaea;
+}
+
+.acao.inscritos:hover{
+    background:#e7f6eb;
+}
+
+.tabela-vazia{
+    height:260px;
+
+    text-align:center;
+}
+
+.tabela-vazia div{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.tabela-vazia-icone{
+    margin-bottom:12px;
+
+    font-size:38px;
+}
+
+.tabela-vazia strong{
+    margin-bottom:7px;
+
+    font-size:17px;
+}
+
+.tabela-vazia p{
+    color:#858e94;
+}
+
+
+.limpar-pesquisa{
+    color:#b80000;
+
+    font-size:13px;
+    font-weight:700;
+    text-decoration:none;
+}
+
+.limpar-pesquisa:hover{
+    text-decoration:underline;
+}
+
+body.modal-aberto{
+    overflow:hidden;
+}
+
+.modal-exclusao{
+    position:fixed;
+    inset:0;
+    z-index:3000;
+
+    display:none;
+    align-items:center;
+    justify-content:center;
+
+    padding:20px;
+
+    background:rgba(21, 27, 32, .60);
+}
+
+.modal-exclusao.aberto{
+    display:flex;
+}
+
+.modal-exclusao-conteudo{
+    position:relative;
+
+    width:100%;
+    max-width:440px;
+
+    padding:30px;
+
+    background:#fff;
+    border-radius:18px;
+
+    text-align:center;
+
+    box-shadow:0 20px 60px rgba(0,0,0,.24);
+
+    animation:entradaModal .2s ease;
+}
+
+.modal-fechar{
+    position:absolute;
+    top:10px;
+    right:15px;
+
+    width:38px;
+    height:38px;
+
+    border:0;
+    border-radius:9px;
+
+    background:transparent;
+    color:#7a848b;
+
+    font-size:28px;
+    cursor:pointer;
+}
+
+.modal-fechar:hover{
+    background:#f1f2f3;
+    color:#b80000;
+}
+
+.modal-icone-exclusao{
+    width:70px;
+    height:70px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    margin:0 auto 18px;
+
+    border-radius:50%;
+
+    background:#fdeaea;
+
+    font-size:31px;
+}
+
+.modal-exclusao-conteudo h2{
+    margin-bottom:10px;
+
+    color:#293137;
+    font-size:23px;
+}
+
+.modal-texto{
+    margin-bottom:12px;
+
+    color:#707a81;
+    font-size:14px;
+}
+
+.modal-nome-evento{
+    display:block;
+
+    margin-bottom:18px;
+    padding:12px;
+
+    border-radius:10px;
+
+    background:#f6f7f8;
+    color:#343c42;
+
+    overflow-wrap:anywhere;
+}
+
+.modal-alerta{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+
+    margin-bottom:23px;
+
+    color:#a51e1e;
+    font-size:12px;
+    font-weight:700;
+}
+
+.modal-acoes{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:11px;
+}
+
+.botao-modal-cancelar,
+.botao-modal-excluir{
+    min-height:45px;
+
+    border-radius:10px;
+
+    font-size:13px;
+    font-weight:700;
+
+    cursor:pointer;
+    transition:.2s;
+}
+
+.botao-modal-cancelar{
+    border:1px solid #dfe3e5;
+
+    background:#f4f5f6;
+    color:#586168;
+}
+
+.botao-modal-cancelar:hover{
+    background:#e6e8ea;
+}
+
+.botao-modal-excluir{
+    border:1px solid #b80000;
+
+    background:#b80000;
+    color:#fff;
+}
+
+.botao-modal-excluir:hover{
+    border-color:#920000;
+    background:#920000;
+}
+
+@keyframes entradaModal{
+
+    from{
+        opacity:0;
+        transform:translateY(-12px) scale(.98);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+@media(max-width:500px){
+
+    .modal-exclusao-conteudo{
+        padding:26px 20px 20px;
+    }
+
+    .modal-acoes{
+        grid-template-columns:1fr;
+    }
+}
+
+.voltar-pagina{
+    margin:28px 0 18px;
+}
+
+.voltar-pagina a{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+
+    color:#b80000;
+
+    text-decoration:none;
+    font-size:13px;
+    font-weight:700;
+}
+
+.voltar-pagina a:hover{
+    text-decoration:underline;
+}
+
+.cabecalho-inscricoes{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:20px;
+
+    margin-bottom:22px;
+}
+
+.cabecalho-inscricoes h1{
+    margin:4px 0 7px;
+
+    color:#2b3136;
+    font-size:28px;
+}
+
+.cabecalho-inscricoes p{
+    color:#737d84;
+    font-size:14px;
+}
+
+.botao-gerar-lista{
+    min-height:44px;
+
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+
+    padding:10px 18px;
+
+    border:0;
+    border-radius:10px;
+
+    background:#b80000;
+    color:#fff;
+
+    font-size:13px;
+    font-weight:700;
+
+    cursor:pointer;
+    transition:.2s;
+}
+
+.botao-gerar-lista:hover{
+    background:#950000;
+    transform:translateY(-1px);
+}
+
+.botao-gerar-lista:disabled{
+    background:#b9bec2;
+    cursor:not-allowed;
+    transform:none;
+}
+
+.resumo-evento{
+    display:grid;
+    grid-template-columns:minmax(0, 1.4fr) minmax(420px, 1fr);
+    gap:25px;
+
+    margin-bottom:20px;
+    padding:25px;
+
+    background:#fff;
+    border-radius:17px;
+
+    box-shadow:0 3px 12px rgba(0,0,0,.08);
+}
+
+.evento-etiqueta{
+    display:inline-flex;
+
+    margin-bottom:10px;
+    padding:6px 11px;
+
+    border-radius:20px;
+
+    background:#fdeaea;
+    color:#b80000;
+
+    font-size:11px;
+    font-weight:800;
+    text-transform:uppercase;
+}
+
+.resumo-evento-principal h2{
+    margin-bottom:8px;
+
+    color:#2d353b;
+    font-size:22px;
+}
+
+.resumo-evento-principal p{
+    max-width:650px;
+
+    color:#737d84;
+    font-size:13px;
+    line-height:1.6;
+}
+
+.resumo-evento-dados{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:12px;
+}
+
+.resumo-dado{
+    min-width:0;
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    padding:14px;
+
+    border:1px solid #eceff1;
+    border-radius:11px;
+
+    background:#fafafa;
+}
+
+.resumo-dado > i{
+    flex-shrink:0;
+
+    color:#b80000;
+    font-size:20px;
+}
+
+.resumo-dado div{
+    min-width:0;
+
+    display:flex;
+    flex-direction:column;
+}
+
+.resumo-dado span{
+    margin-bottom:3px;
+
+    color:#899198;
+    font-size:10px;
+    text-transform:uppercase;
+}
+
+.resumo-dado strong{
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+
+    color:#394148;
+    font-size:13px;
+}
+
+.cards-inscricoes{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:16px;
+
+    margin-bottom:20px;
+}
+
+.card-inscricao-resumo{
+    display:flex;
+    align-items:center;
+    gap:14px;
+
+    min-height:95px;
+    padding:18px;
+
+    background:#fff;
+    border-radius:14px;
+
+    box-shadow:0 3px 10px rgba(0,0,0,.07);
+}
+
+.card-inscricao-icone{
+    width:48px;
+    height:48px;
+    flex-shrink:0;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:13px;
+
+    background:#fdeaea;
+    color:#b80000;
+
+    font-size:21px;
+}
+
+.card-inscricao-resumo div:last-child{
+    display:flex;
+    flex-direction:column;
+}
+
+.card-inscricao-resumo span{
+    margin-bottom:4px;
+
+    color:#7c868d;
+    font-size:12px;
+}
+
+.card-inscricao-resumo strong{
+    color:#30383e;
+    font-size:23px;
+}
+
+.distribuicao-card{
+    margin-bottom:20px;
+    padding:22px;
+
+    background:#fff;
+    border-radius:15px;
+
+    box-shadow:0 3px 10px rgba(0,0,0,.07);
+}
+
+.distribuicao-titulo{
+    margin-bottom:18px;
+}
+
+.distribuicao-titulo h2{
+    margin-bottom:5px;
+
+    color:#30383e;
+    font-size:18px;
+}
+
+.distribuicao-titulo p{
+    color:#7c868d;
+    font-size:12px;
+}
+
+.distribuicao-lista{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:16px;
+}
+
+.distribuicao-informacao{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    margin-bottom:7px;
+
+    color:#59636a;
+    font-size:12px;
+}
+
+.distribuicao-informacao strong{
+    color:#30383e;
+}
+
+.distribuicao-barra{
+    height:8px;
+
+    overflow:hidden;
+
+    border-radius:20px;
+
+    background:#eceff1;
+}
+
+.distribuicao-preenchimento{
+    height:100%;
+
+    border-radius:20px;
+
+    background:#b80000;
+}
+
+.filtros-inscricoes{
+    margin-bottom:20px;
+    padding:18px;
+
+    background:#fff;
+    border-radius:14px;
+
+    box-shadow:0 3px 10px rgba(0,0,0,.07);
+}
+
+.filtros-inscricoes form{
+    display:flex;
+    align-items:flex-end;
+    gap:12px;
+}
+
+.campo-filtro-inscricao{
+    flex:1;
+
+    display:flex;
+    flex-direction:column;
+}
+
+.campo-filtro-inscricao label{
+    margin-bottom:7px;
+
+    color:#465057;
+    font-size:12px;
+    font-weight:700;
+}
+
+.campo-filtro-inscricao input,
+.campo-filtro-inscricao select{
+    width:100%;
+    height:44px;
+
+    padding:0 13px;
+
+    border:1px solid #dfe3e5;
+    border-radius:9px;
+
+    background:#fafafa;
+    color:#30383e;
+
+    font-size:13px;
+    outline:none;
+}
+
+.campo-filtro-inscricao input:focus,
+.campo-filtro-inscricao select:focus{
+    border-color:#b80000;
+    background:#fff;
+
+    box-shadow:0 0 0 3px rgba(184,0,0,.08);
+}
+
+.botao-filtrar-inscricoes,
+.botao-limpar-filtros{
+    min-height:44px;
+
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+
+    padding:10px 17px;
+
+    border-radius:9px;
+
+    font-size:13px;
+    font-weight:700;
+    text-decoration:none;
+}
+
+.botao-filtrar-inscricoes{
+    border:0;
+
+    background:#b80000;
+    color:#fff;
+
+    cursor:pointer;
+}
+
+.botao-limpar-filtros{
+    border:1px solid #dfe3e5;
+
+    background:#f4f5f6;
+    color:#5f6970;
+}
+
+.tabela-inscritos{
+    min-width:750px;
+}
+
+.semestre-badge{
+    display:inline-flex;
+
+    padding:6px 11px;
+
+    border-radius:20px;
+
+    background:#fdeaea;
+    color:#b80000;
+
+    font-size:12px;
+    font-weight:800;
+}
+
+.semestre-nao-informado{
+    color:#949ca1;
+    font-size:12px;
+    font-style:italic;
+}
+
+.tabela-vazia-bootstrap{
+    margin-bottom:12px;
+
+    color:#a5adb2;
+    font-size:39px;
+}
+
+.modal-lista-conteudo{
+    max-width:560px;
+
+    text-align:left;
+}
+
+.modal-lista-conteudo > h2,
+.modal-lista-conteudo > p{
+    text-align:center;
+}
+
+.modal-icone-lista{
+    width:70px;
+    height:70px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    margin:0 auto 18px;
+
+    border-radius:50%;
+
+    background:#fdeaea;
+    color:#b80000;
+
+    font-size:30px;
+}
+
+.opcoes-organizacao{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:11px;
+
+    margin:22px 0;
+}
+
+.opcao-organizacao{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+
+    padding:14px;
+
+    border:1px solid #dfe3e5;
+    border-radius:11px;
+
+    background:#fafafa;
+
+    cursor:pointer;
+    transition:.2s;
+}
+
+.opcao-organizacao:hover{
+    border-color:#b80000;
+    background:#fff7f7;
+}
+
+.opcao-organizacao:has(input:checked){
+    border-color:#b80000;
+    background:#fff2f2;
+
+    box-shadow:0 0 0 2px rgba(184,0,0,.07);
+}
+
+.opcao-organizacao input{
+    margin-top:3px;
+
+    accent-color:#b80000;
+}
+
+.opcao-organizacao span{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+}
+
+.opcao-organizacao strong{
+    color:#343c42;
+    font-size:13px;
+}
+
+.opcao-organizacao small{
+    color:#7d878e;
+    font-size:11px;
+    line-height:1.4;
+}
+
+.opcao-organizacao.destaque strong{
+    color:#b80000;
+}
+
+.campo-quantidade-grupo{
+    display:none;
+
+    margin-bottom:22px;
+    padding:15px;
+
+    border-radius:11px;
+
+    background:#f6f7f8;
+}
+
+.campo-quantidade-grupo.visivel{
+    display:block;
+}
+
+.campo-quantidade-grupo label{
+    display:block;
+
+    margin-bottom:7px;
+
+    color:#394148;
+    font-size:12px;
+    font-weight:700;
+}
+
+.campo-quantidade-grupo select{
+    width:100%;
+    height:44px;
+
+    padding:0 13px;
+
+    border:1px solid #dfe3e5;
+    border-radius:9px;
+
+    background:#fff;
+    color:#30383e;
+}
+
+.botao-modal-gerar{
+    min-height:45px;
+
+    border:1px solid #b80000;
+    border-radius:10px;
+
+    background:#b80000;
+    color:#fff;
+
+    font-size:13px;
+    font-weight:700;
+
+    cursor:pointer;
+    transition:.2s;
+}
+
+.botao-modal-gerar:hover{
+    border-color:#920000;
+    background:#920000;
+}
+
+@media(max-width:1100px){
+
+    .resumo-evento{
+        grid-template-columns:1fr;
+    }
+
+    .distribuicao-lista{
+        grid-template-columns:repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width:800px){
+
+    .cabecalho-inscricoes{
+        flex-direction:column;
+    }
+
+    .botao-gerar-lista{
+        width:100%;
+    }
+
+    .cards-inscricoes{
+        grid-template-columns:1fr;
+    }
+
+    .filtros-inscricoes form{
+        align-items:stretch;
+        flex-direction:column;
+    }
+
+    .botao-filtrar-inscricoes,
+    .botao-limpar-filtros{
+        width:100%;
+    }
+}
+
+@media(max-width:650px){
+
+    .resumo-evento-dados,
+    .distribuicao-lista,
+    .opcoes-organizacao{
+        grid-template-columns:1fr;
+    }
+}
