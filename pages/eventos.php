@@ -21,8 +21,7 @@ $sql = "
         eventos.data_evento,
         eventos.horario,
         eventos.data_limite,
-        eventos.max_participantes,
-        eventos.certificado,
+        eventos.tipo_inscricao,
 
         (
             SELECT COUNT(*)
@@ -86,6 +85,21 @@ $sqlTipos = $pdo->query("
 ");
 
 $tipos = $sqlTipos->fetchAll(PDO::FETCH_COLUMN);
+
+$meses = [
+    1 => 'janeiro',
+    2 => 'fevereiro',
+    3 => 'março',
+    4 => 'abril',
+    5 => 'maio',
+    6 => 'junho',
+    7 => 'julho',
+    8 => 'agosto',
+    9 => 'setembro',
+    10 => 'outubro',
+    11 => 'novembro',
+    12 => 'dezembro'
+];
 
 ?>
 
@@ -151,7 +165,7 @@ $tipos = $sqlTipos->fetchAll(PDO::FETCH_COLUMN);
             ): ?>
 
                 <a
-                    href="cadastrar-evento.php"
+                    href="coordenador/cadastrar-evento.php"
                     class="botao-novo-evento">
 
                     <i class="bi bi-plus-circle"></i>
@@ -295,11 +309,6 @@ $tipos = $sqlTipos->fetchAll(PDO::FETCH_COLUMN);
                     $prazoEncerrado = $dataLimite < $hoje;
 
                     $totalInscritos = (int) $evento['total_inscritos'];
-                    $maxParticipantes = (int) $evento['max_participantes'];
-
-                    $eventoLotado =
-                        $maxParticipantes > 0 &&
-                        $totalInscritos >= $maxParticipantes;
 
                     $usuarioInscrito =
                         (int) $evento['usuario_inscrito'] > 0;
@@ -316,19 +325,6 @@ $tipos = $sqlTipos->fetchAll(PDO::FETCH_COLUMN);
 
                             </span>
 
-                            <?php if ((int) $evento['certificado'] === 1): ?>
-
-                                <span
-                                    class="evento-certificado"
-                                    title="Evento com certificado">
-
-                                    <i class="bi bi-award"></i>
-
-                                    Certificado
-
-                                </span>
-
-                            <?php endif; ?>
 
                         </div>
 
@@ -345,10 +341,9 @@ $tipos = $sqlTipos->fetchAll(PDO::FETCH_COLUMN);
                                 <strong>
 
                                     <?= ucfirst(
-                                        strftime(
-                                            '%B',
-                                            $dataEvento->getTimestamp()
-                                        )
+                                        $meses[
+                                            (int) $dataEvento->format('n')
+                                        ]
                                     ) ?>
 
                                 </strong>
@@ -399,18 +394,10 @@ $tipos = $sqlTipos->fetchAll(PDO::FETCH_COLUMN);
 
                                 <i class="bi bi-people"></i>
 
-                                <?php if ($maxParticipantes > 0): ?>
-
-                                    <?= $totalInscritos ?>
-                                    /
-                                    <?= $maxParticipantes ?>
-
-                                <?php else: ?>
-
-                                    <?= $totalInscritos ?>
-                                    inscritos
-
-                                <?php endif; ?>
+                                <?= $totalInscritos ?>
+                                <?= $totalInscritos === 1
+                                    ? 'inscrito'
+                                    : 'inscritos' ?>
 
                             </span>
 
@@ -467,16 +454,6 @@ $tipos = $sqlTipos->fetchAll(PDO::FETCH_COLUMN);
                                     disabled>
 
                                     Inscrições encerradas
-
-                                </button>
-
-                            <?php elseif ($eventoLotado): ?>
-
-                                <button
-                                    class="botao-bloqueado"
-                                    disabled>
-
-                                    Evento lotado
 
                                 </button>
 

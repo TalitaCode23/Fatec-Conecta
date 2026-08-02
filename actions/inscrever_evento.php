@@ -52,10 +52,8 @@ function redirecionar(
 }
 
 if (!$eventoId) {
-
     header("Location: ../pages/eventos.php?erro=evento");
     exit();
-
 }
 
 $sqlEvento = $pdo->prepare("
@@ -63,9 +61,10 @@ $sqlEvento = $pdo->prepare("
         id,
         data_evento,
         data_limite,
-        max_participantes
+        tipo_inscricao
     FROM eventos
     WHERE id = ?
+    LIMIT 1
 ");
 
 $sqlEvento->execute([$eventoId]);
@@ -76,12 +75,13 @@ if (!$evento) {
 
     header("Location: ../pages/eventos.php?erro=evento");
     exit();
-
 }
 
+$hoje = date('Y-m-d');
+
 if (
-    strtotime($evento['data_evento']) <
-    strtotime(date('Y-m-d'))
+    !empty($evento['data_evento']) &&
+    $evento['data_evento'] < $hoje
 ) {
 
     redirecionar(
@@ -89,12 +89,11 @@ if (
         $origem,
         'erro=evento_encerrado'
     );
-
 }
 
 if (
-    strtotime($evento['data_limite']) <
-    strtotime(date('Y-m-d'))
+    !empty($evento['data_limite']) &&
+    $evento['data_limite'] < $hoje
 ) {
 
     redirecionar(
@@ -102,14 +101,14 @@ if (
         $origem,
         'erro=prazo'
     );
-
 }
 
 $sqlJaInscrito = $pdo->prepare("
     SELECT id
     FROM inscricoes
     WHERE usuario_id = ?
-    AND evento_id = ?
+      AND evento_id = ?
+    LIMIT 1
 ");
 
 $sqlJaInscrito->execute([
@@ -124,34 +123,20 @@ if ($sqlJaInscrito->fetch()) {
         $origem,
         'erro=ja_inscrito'
     );
-
 }
 
+$tipoInscricao = $evento['tipo_inscricao'] ?? 'Simples';
 
-$sqlTotal = $pdo->prepare("
-    SELECT COUNT(*)
-    FROM inscricoes
-    WHERE evento_id = ?
-");
+if ($tipoInscricao === 'Detalhada') {
 
-$sqlTotal->execute([$eventoId]);
-
-$totalInscritos = (int) $sqlTotal->fetchColumn();
-
-$maxParticipantes =
-    (int) $evento['max_participantes'];
-
-if (
-    $maxParticipantes > 0 &&
-    $totalInscritos >= $maxParticipantes
-) {
-
-    redirecionar(
-        $eventoId,
-        $origem,
-        'erro=lotado'
+    header(
+        "Location: ../pages/formulario-inscricao.php?evento_id="
+        . $eventoId
+        . "&origem="
+        . urlencode($origem)
     );
 
+    exit();
 }
 
 try {
@@ -159,9 +144,10 @@ try {
     $sqlInscricao = $pdo->prepare("
         INSERT INTO inscricoes (
             usuario_id,
-            evento_id
+            evento_id,
+            semestre
         )
-        VALUES (?, ?)
+        VALUES (?, ?, NULL)
     ");
 
     $sqlInscricao->execute([
@@ -177,10 +163,6 @@ try {
 
 } catch (PDOException $e) {
 
-    /*
-    O código 23000 indica violação de chave única,como uma inscrição duplicada.
-    */
-
     if ($e->getCode() === '23000') {
 
         redirecionar(
@@ -188,7 +170,6 @@ try {
             $origem,
             'erro=ja_inscrito'
         );
-
     }
 
     redirecionar(
@@ -196,5 +177,4 @@ try {
         $origem,
         'erro=1'
     );
-
 }

@@ -2,10 +2,54 @@
 
 session_start();
 
-if(!isset($_SESSION['usuario_id'])){
+if (!isset($_SESSION['usuario_id'])) {
     header("Location: login.php");
     exit();
 }
+
+require_once "../config/conexao.php";
+
+$usuarioId = (int) $_SESSION['usuario_id'];
+
+$sqlEventosDisponiveis = $pdo->query("
+    SELECT COUNT(*)
+    FROM eventos
+    WHERE data_evento >= CURDATE()
+");
+
+$totalEventosDisponiveis =
+    (int) $sqlEventosDisponiveis->fetchColumn();
+
+$sqlMinhasInscricoes = $pdo->prepare("
+    SELECT COUNT(*)
+    FROM inscricoes
+    WHERE usuario_id = ?
+");
+
+$sqlMinhasInscricoes->execute([
+    $usuarioId
+]);
+
+$totalMinhasInscricoes =
+    (int) $sqlMinhasInscricoes->fetchColumn();
+
+$sqlProximosEventos = $pdo->prepare("
+    SELECT COUNT(*)
+    FROM inscricoes AS i
+
+    INNER JOIN eventos AS e
+        ON e.id = i.evento_id
+
+    WHERE i.usuario_id = ?
+      AND e.data_evento >= CURDATE()
+");
+
+$sqlProximosEventos->execute([
+    $usuarioId
+]);
+
+$totalProximosEventos =
+    (int) $sqlProximosEventos->fetchColumn();
 
 ?>
 
@@ -16,13 +60,19 @@ if(!isset($_SESSION['usuario_id'])){
 
     <meta charset="UTF-8">
 
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
     <title>Dashboard | FATEC Conecta</title>
 
-    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link
+        rel="stylesheet"
+        href="../assets/css/dashboard.css">
 
     <link
-    href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.18/index.global.min.css"
-    rel="stylesheet">
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.18/index.global.min.css">
 
 </head>
 
@@ -42,7 +92,9 @@ if(!isset($_SESSION['usuario_id'])){
 
                 <h3>Eventos Disponíveis</h3>
 
-                <span>12</span>
+                <span>
+                    <?= $totalEventosDisponiveis ?>
+                </span>
 
             </div>
 
@@ -50,7 +102,9 @@ if(!isset($_SESSION['usuario_id'])){
 
                 <h3>Minhas Inscrições</h3>
 
-                <span>3</span>
+                <span>
+                    <?= $totalMinhasInscricoes ?>
+                </span>
 
             </div>
 
@@ -58,7 +112,9 @@ if(!isset($_SESSION['usuario_id'])){
 
                 <h3>Próximos Eventos</h3>
 
-                <span>5</span>
+                <span>
+                    <?= $totalProximosEventos ?>
+                </span>
 
             </div>
 
@@ -79,4 +135,5 @@ if(!isset($_SESSION['usuario_id'])){
 <script src="../assets/js/dashboard.js"></script>
 
 </body>
+
 </html>

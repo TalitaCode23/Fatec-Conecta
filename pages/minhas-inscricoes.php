@@ -11,12 +11,6 @@ require_once "../config/conexao.php";
 
 $usuarioId = (int) $_SESSION['usuario_id'];
 
-/*
-|--------------------------------------------------------------------------
-| Buscar inscrições do usuário
-|--------------------------------------------------------------------------
-*/
-
 $sql = $pdo->prepare("
     SELECT
         i.id AS inscricao_id,
@@ -30,7 +24,6 @@ $sql = $pdo->prepare("
         e.data_evento,
         e.horario,
         e.data_limite,
-        e.certificado,
         e.imagem
 
     FROM inscricoes AS i
@@ -53,16 +46,9 @@ $sql->execute([$usuarioId]);
 
 $inscricoes = $sql->fetchAll(PDO::FETCH_ASSOC);
 
-/*
-|--------------------------------------------------------------------------
-| Estatísticas
-|--------------------------------------------------------------------------
-*/
-
 $totalInscricoes = count($inscricoes);
 $totalFuturos = 0;
 $totalConcluidos = 0;
-$totalCertificados = 0;
 
 $hoje = new DateTime('today');
 
@@ -74,13 +60,6 @@ foreach ($inscricoes as $inscricao) {
         $totalFuturos++;
     } else {
         $totalConcluidos++;
-    }
-
-    if (
-        $dataEvento < $hoje &&
-        (int) $inscricao['certificado'] === 1
-    ) {
-        $totalCertificados++;
     }
 }
 
@@ -226,28 +205,7 @@ foreach ($inscricoes as $inscricao) {
                 </div>
 
             </article>
-
-            <article class="resumo-card">
-
-                <div class="resumo-icone">
-
-                    <i class="bi bi-award"></i>
-
-                </div>
-
-                <div>
-
-                    <span>Certificados</span>
-
-                    <strong>
-                        <?= $totalCertificados ?>
-                    </strong>
-
-                </div>
-
-            </article>
-
-        </section>
+</section>
 
         <?php if (empty($inscricoes)): ?>
 
@@ -454,28 +412,7 @@ foreach ($inscricoes as $inscricao) {
                                     </div>
 
                                 </div>
-
-                                <div class="evento-informacao">
-
-                                    <i class="bi bi-award"></i>
-
-                                    <div>
-
-                                        <span>Certificado</span>
-
-                                        <strong>
-
-                                            <?= (int) $inscricao['certificado'] === 1
-                                                ? 'Disponível'
-                                                : 'Não disponível' ?>
-
-                                        </strong>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
+</div>
 
                             <div class="evento-card-acoes">
 
@@ -517,23 +454,7 @@ foreach ($inscricoes as $inscricao) {
                                         </button>
 
                                     </form>
-
-                                <?php elseif (
-                                    (int) $inscricao['certificado'] === 1
-                                ): ?>
-
-                                    <button
-                                        type="button"
-                                        class="botao-certificado"
-                                        disabled>
-
-                                        <i class="bi bi-award"></i>
-
-                                        Certificado em breve
-
-                                    </button>
-
-                                <?php endif; ?>
+<?php endif; ?>
 
                             </div>
 

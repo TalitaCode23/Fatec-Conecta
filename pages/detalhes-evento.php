@@ -22,12 +22,6 @@ if (!$eventoId) {
     exit();
 }
 
-/*
-|--------------------------------------------------------------------------
-| Buscar evento
-|--------------------------------------------------------------------------
-*/
-
 $sql = $pdo->prepare("
     SELECT
         eventos.id,
@@ -37,11 +31,7 @@ $sql = $pdo->prepare("
         eventos.data_evento,
         eventos.horario,
         eventos.data_limite,
-        eventos.max_participantes,
-        eventos.lista_espera,
-        eventos.certificado,
-        eventos.criado_em,
-
+        eventos.tipo_inscricao,
         usuarios.nome AS responsavel,
 
         (
@@ -54,7 +44,7 @@ $sql = $pdo->prepare("
             SELECT COUNT(*)
             FROM inscricoes
             WHERE inscricoes.evento_id = eventos.id
-            AND inscricoes.usuario_id = ?
+              AND inscricoes.usuario_id = ?
         ) AS usuario_inscrito
 
     FROM eventos
@@ -63,6 +53,7 @@ $sql = $pdo->prepare("
         ON usuarios.id = eventos.criado_por
 
     WHERE eventos.id = ?
+    LIMIT 1
 ");
 
 $sql->execute([
@@ -77,43 +68,13 @@ if (!$evento) {
     exit();
 }
 
-/*
-|--------------------------------------------------------------------------
-| Informações do evento
-|--------------------------------------------------------------------------
-*/
-
 $dataEvento = new DateTime($evento['data_evento']);
 $dataLimite = new DateTime($evento['data_limite']);
-
 $hoje = new DateTime('today');
 
 $prazoEncerrado = $dataLimite < $hoje;
-
 $totalInscritos = (int) $evento['total_inscritos'];
-$maxParticipantes = (int) $evento['max_participantes'];
-
-$eventoLotado =
-    $maxParticipantes > 0 &&
-    $totalInscritos >= $maxParticipantes;
-
-$usuarioInscrito =
-    (int) $evento['usuario_inscrito'] > 0;
-
-$vagasRestantes = null;
-
-if ($maxParticipantes > 0) {
-    $vagasRestantes = max(
-        0,
-        $maxParticipantes - $totalInscritos
-    );
-}
-
-/*
-|--------------------------------------------------------------------------
-| Nome do mês em português
-|--------------------------------------------------------------------------
-*/
+$usuarioInscrito = (int) $evento['usuario_inscrito'] > 0;
 
 $meses = [
     1 => 'janeiro',
@@ -224,10 +185,6 @@ $mesEvento = $meses[(int) $dataEvento->format('n')];
                         echo "Você já está inscrito neste evento.";
                         break;
 
-                    case 'lotado':
-                        echo "Este evento atingiu o limite de participantes.";
-                        break;
-
                     case 'prazo':
                         echo "O prazo de inscrição deste evento terminou.";
                         break;
@@ -336,24 +293,17 @@ $mesEvento = $meses[(int) $dataEvento->format('n')];
                         <div class="informacao-item">
 
                             <div class="informacao-icone">
-
                                 <i class="bi bi-calendar3"></i>
-
                             </div>
 
                             <div>
-
                                 <span>Data do evento</span>
-
                                 <strong>
-
                                     <?= date(
                                         'd/m/Y',
                                         strtotime($evento['data_evento'])
                                     ) ?>
-
                                 </strong>
-
                             </div>
 
                         </div>
@@ -361,24 +311,17 @@ $mesEvento = $meses[(int) $dataEvento->format('n')];
                         <div class="informacao-item">
 
                             <div class="informacao-icone">
-
                                 <i class="bi bi-clock"></i>
-
                             </div>
 
                             <div>
-
                                 <span>Horário</span>
-
                                 <strong>
-
                                     <?= date(
                                         'H:i',
                                         strtotime($evento['horario'])
                                     ) ?>
-
                                 </strong>
-
                             </div>
 
                         </div>
@@ -386,24 +329,17 @@ $mesEvento = $meses[(int) $dataEvento->format('n')];
                         <div class="informacao-item">
 
                             <div class="informacao-icone">
-
                                 <i class="bi bi-calendar-check"></i>
-
                             </div>
 
                             <div>
-
                                 <span>Prazo de inscrição</span>
-
                                 <strong>
-
                                     <?= date(
                                         'd/m/Y',
                                         strtotime($evento['data_limite'])
                                     ) ?>
-
                                 </strong>
-
                             </div>
 
                         </div>
@@ -411,24 +347,17 @@ $mesEvento = $meses[(int) $dataEvento->format('n')];
                         <div class="informacao-item">
 
                             <div class="informacao-icone">
-
                                 <i class="bi bi-person-badge"></i>
-
                             </div>
 
                             <div>
-
                                 <span>Responsável</span>
-
                                 <strong>
-
                                     <?= htmlspecialchars(
                                         $evento['responsavel']
                                         ?? 'Não informado'
                                     ) ?>
-
                                 </strong>
-
                             </div>
 
                         </div>
@@ -436,32 +365,17 @@ $mesEvento = $meses[(int) $dataEvento->format('n')];
                         <div class="informacao-item">
 
                             <div class="informacao-icone">
-
                                 <i class="bi bi-people"></i>
-
                             </div>
 
                             <div>
-
                                 <span>Participantes</span>
-
                                 <strong>
-
-                                    <?php if ($maxParticipantes > 0): ?>
-
-                                        <?= $totalInscritos ?>
-                                        de
-                                        <?= $maxParticipantes ?>
-
-                                    <?php else: ?>
-
-                                        <?= $totalInscritos ?>
-                                        inscritos
-
-                                    <?php endif; ?>
-
+                                    <?= $totalInscritos ?>
+                                    <?= $totalInscritos === 1
+                                        ? 'inscrito'
+                                        : 'inscritos' ?>
                                 </strong>
-
                             </div>
 
                         </div>
@@ -469,23 +383,16 @@ $mesEvento = $meses[(int) $dataEvento->format('n')];
                         <div class="informacao-item">
 
                             <div class="informacao-icone">
-
-                                <i class="bi bi-award"></i>
-
+                                <i class="bi bi-ui-checks"></i>
                             </div>
 
                             <div>
-
-                                <span>Certificado</span>
-
+                                <span>Tipo de inscrição</span>
                                 <strong>
-
-                                    <?= (int) $evento['certificado'] === 1
-                                        ? 'Disponível'
-                                        : 'Não disponível' ?>
-
+                                    <?= htmlspecialchars(
+                                        $evento['tipo_inscricao']
+                                    ) ?>
                                 </strong>
-
                             </div>
 
                         </div>
@@ -514,80 +421,18 @@ $mesEvento = $meses[(int) $dataEvento->format('n')];
 
                 <div class="vagas-informacao">
 
-                    <?php if ($maxParticipantes > 0): ?>
+                    <div class="vagas-ilimitadas">
 
-                        <div class="vagas-texto">
+                        <i class="bi bi-people"></i>
 
-                            <span>Vagas preenchidas</span>
+                        <span>
+                            <?= $totalInscritos ?>
+                            <?= $totalInscritos === 1
+                                ? 'participante inscrito'
+                                : 'participantes inscritos' ?>
+                        </span>
 
-                            <strong>
-
-                                <?= $totalInscritos ?>
-                                /
-                                <?= $maxParticipantes ?>
-
-                            </strong>
-
-                        </div>
-
-                        <?php
-
-                        $porcentagem = 0;
-
-                        if ($maxParticipantes > 0) {
-
-                            $porcentagem =
-                                ($totalInscritos / $maxParticipantes) * 100;
-
-                            $porcentagem = min(
-                                100,
-                                $porcentagem
-                            );
-
-                        }
-
-                        ?>
-
-                        <div class="barra-vagas">
-
-                            <div
-                                class="barra-vagas-preenchida"
-                                style="width:<?= $porcentagem ?>%">
-                            </div>
-
-                        </div>
-
-                        <p>
-
-                            <?php if ($vagasRestantes > 0): ?>
-
-                                <?= $vagasRestantes ?>
-
-                                <?= $vagasRestantes === 1
-                                    ? 'vaga restante'
-                                    : 'vagas restantes' ?>
-
-                            <?php else: ?>
-
-                                Não existem vagas disponíveis.
-
-                            <?php endif; ?>
-
-                        </p>
-
-                    <?php else: ?>
-
-                        <div class="vagas-ilimitadas">
-
-                            <i class="bi bi-infinity"></i>
-
-                            <span>
-                                Evento sem limite de participantes
-                            </span>
-
-                        </div>
-
-                    <?php endif; ?>
+                    </div>
 
                 </div>
 
@@ -650,24 +495,6 @@ $mesEvento = $meses[(int) $dataEvento->format('n')];
 
                                 <span>
                                     O prazo deste evento terminou.
-                                </span>
-
-                            </div>
-
-                        </div>
-
-                    <?php elseif ($eventoLotado): ?>
-
-                        <div class="status-indisponivel">
-
-                            <i class="bi bi-people-fill"></i>
-
-                            <div>
-
-                                <strong>Evento lotado</strong>
-
-                                <span>
-                                    Todas as vagas foram preenchidas.
                                 </span>
 
                             </div>

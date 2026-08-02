@@ -1,0 +1,393 @@
+.navegacao-voltar{
+    margin:28px 0 18px;
+}
+
+.navegacao-voltar a{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+
+    color:#b80000;
+
+    text-decoration:none;
+    font-size:13px;
+    font-weight:700;
+}
+
+.navegacao-voltar a:hover{
+    text-decoration:underline;
+}
+
+.cabecalho-inscricao{
+    margin-bottom:24px;
+}
+
+.pagina-etiqueta{
+    display:inline-block;
+
+    margin-bottom:7px;
+
+    color:#b80000;
+
+    font-size:12px;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+}
+
+.cabecalho-inscricao h1{
+    margin-bottom:7px;
+
+    color:#293137;
+    font-size:28px;
+}
+
+.cabecalho-inscricao p{
+    color:#737d84;
+    font-size:14px;
+}
+
+.inscricao-layout{
+    display:grid;
+    grid-template-columns:minmax(280px, .8fr) minmax(0, 1.4fr);
+    gap:22px;
+    align-items:start;
+}
+
+.evento-resumo-card,
+.formulario-inscricao{
+    background:#fff;
+    border-radius:17px;
+
+    box-shadow:0 3px 12px rgba(0,0,0,.08);
+}
+
+.evento-resumo-card{
+    padding:25px;
+}
+
+.evento-tipo{
+    display:inline-flex;
+
+    margin-bottom:13px;
+    padding:6px 11px;
+
+    border-radius:20px;
+
+    background:#fdeaea;
+    color:#b80000;
+
+    font-size:11px;
+    font-weight:800;
+    text-transform:uppercase;
+}
+
+.evento-resumo-card h2{
+    margin-bottom:10px;
+
+    color:#293137;
+    font-size:21px;
+}
+
+.evento-resumo-card > p{
+    margin-bottom:22px;
+
+    color:#737d84;
+    font-size:13px;
+    line-height:1.6;
+}
+
+.evento-resumo-dados{
+    display:flex;
+    flex-direction:column;
+    gap:13px;
+
+    padding-top:20px;
+
+    border-top:1px solid #eceff1;
+}
+
+.evento-resumo-dados div{
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    color:#59636a;
+    font-size:13px;
+}
+
+.evento-resumo-dados i{
+    width:18px;
+
+    color:#b80000;
+}
+
+.formulario-inscricao{
+    padding:28px;
+}
+
+.formulario-topo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+    margin-bottom:25px;
+    padding-bottom:22px;
+
+    border-bottom:1px solid #eceff1;
+}
+
+.formulario-icone{
+    width:55px;
+    height:55px;
+    flex-shrink:0;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:14px;
+
+    background:#fdeaea;
+    color:#b80000;
+
+    font-size:23px;
+}
+
+.formulario-topo h2{
+    margin-bottom:5px;
+
+    color:#293137;
+    font-size:20px;
+}
+
+.formulario-topo p{
+    color:#7e878d;
+    font-size:13px;
+}
+
+.campo-formulario{
+    margin-bottom:20px;
+}
+
+.campo-formulario label{
+    display:block;
+
+    margin-bottom:8px;
+
+    color:#394148;
+    font-size:13px;
+    font-weight:700;
+}
+
+.input-container{
+    position:relative;
+}
+
+.input-container > i{
+    position:absolute;
+    top:50%;
+    left:15px;
+
+    transform:translateY(-50%);
+
+    color:#8a9399;
+    font-size:17px;
+
+    pointer-events:none;
+}
+
+.input-container input,
+.input-container select{
+    width:100%;
+    height:50px;
+
+    padding:0 15px 0 45px;
+
+    border:1px solid #dfe3e5;
+    border-radius:11px;
+
+    background:#fafafa;
+    color:#30383e;
+
+    font-size:14px;
+    outline:none;
+
+    transition:.2s;
+}
+
+.input-container input:focus,
+.input-container select:focus{
+    border-color:#b80000;
+    background:#fff;
+
+    box-shadow:0 0 0 3px rgba(184,0,0,.08);
+}
+
+.dados-conta{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    margin-bottom:18px;
+    padding:15px;
+
+    border-radius:11px;
+
+    background:#f6f7f8;
+}
+
+.dados-conta > i{
+    color:#b80000;
+    font-size:20px;
+}
+
+.dados-conta div{
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+}
+
+.dados-conta span{
+    color:#858e94;
+    font-size:11px;
+    text-transform:uppercase;
+}
+
+.dados-conta strong{
+    color:#394148;
+    font-size:13px;
+
+    overflow-wrap:anywhere;
+}
+
+.aviso-inscricao{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+
+    padding:14px;
+
+    border:1px solid #dce8f5;
+    border-radius:11px;
+
+    background:#f2f7fc;
+    color:#3f617e;
+}
+
+.aviso-inscricao i{
+    margin-top:2px;
+}
+
+.aviso-inscricao p{
+    font-size:12px;
+    line-height:1.5;
+}
+
+.formulario-acoes{
+    display:flex;
+    justify-content:flex-end;
+    gap:12px;
+
+    margin-top:26px;
+    padding-top:22px;
+
+    border-top:1px solid #eceff1;
+}
+
+.botao-cancelar,
+.botao-confirmar{
+    min-height:44px;
+
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+
+    padding:10px 18px;
+
+    border-radius:10px;
+
+    font-size:13px;
+    font-weight:700;
+    text-decoration:none;
+
+    cursor:pointer;
+    transition:.2s;
+}
+
+.botao-cancelar{
+    border:1px solid #dfe3e5;
+
+    background:#f4f5f6;
+    color:#586168;
+}
+
+.botao-cancelar:hover{
+    background:#e7e9eb;
+}
+
+.botao-confirmar{
+    border:1px solid #b80000;
+
+    background:#b80000;
+    color:#fff;
+}
+
+.botao-confirmar:hover{
+    border-color:#950000;
+    background:#950000;
+
+    transform:translateY(-1px);
+}
+
+.mensagem{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+
+    margin-bottom:20px;
+    padding:14px 17px;
+
+    border-radius:11px;
+
+    font-size:14px;
+    font-weight:600;
+}
+
+.mensagem.erro{
+    background:#fdeaea;
+    color:#a51e1e;
+    border:1px solid #f1c5c5;
+}
+
+.mensagem p{
+    margin-bottom:4px;
+}
+
+.mensagem p:last-child{
+    margin-bottom:0;
+}
+
+@media(max-width:900px){
+
+    .inscricao-layout{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:600px){
+
+    .formulario-inscricao{
+        padding:20px;
+    }
+
+    .formulario-acoes{
+        flex-direction:column-reverse;
+    }
+
+    .botao-cancelar,
+    .botao-confirmar{
+        width:100%;
+    }
+}
