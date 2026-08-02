@@ -930,37 +930,157 @@ $distribuicaoSemestres =
             </div>
 
             <div
-                id="campoQuantidadeGrupo"
-                class="campo-quantidade-grupo">
+    id="configuracoesGrupos"
+    class="configuracoes-grupos">
 
-                <label for="quantidade_grupo">
-                    Integrantes por grupo
-                </label>
+    <div class="campo-quantidade-grupo">
 
-                <select
-                    id="quantidade_grupo"
-                    name="quantidade_grupo">
+        <label for="quantidade_grupo">
+            Integrantes por grupo
+        </label>
 
-                    <option value="3">
-                        3 integrantes
-                    </option>
+        <select
+            id="quantidade_grupo"
+            name="quantidade_grupo">
 
-                    <option
-                        value="4"
-                        selected>
+            <option value="3">
+                3 integrantes
+            </option>
 
-                        4 integrantes
+            <option
+                value="4"
+                selected>
 
-                    </option>
+                4 integrantes
 
-                    <option value="5">
-                        5 integrantes
-                    </option>
+            </option>
 
-                </select>
+            <option value="5">
+                5 integrantes
+            </option>
+
+        </select>
+
+    </div>
+
+    <div class="selecao-salas">
+
+        <div class="selecao-salas-titulo">
+
+            <div>
+
+                <strong>
+                    Salas disponíveis
+                </strong>
+
+                <small>
+                    Selecione uma ou mais salas para distribuir os grupos.
+                </small>
 
             </div>
 
+            <span id="quantidadeSalasSelecionadas">
+                0 selecionadas
+            </span>
+
+        </div>
+
+        <div class="grade-salas">
+
+            <?php
+
+            $salasDisponiveis = [
+                'Sala 10',
+                'Sala 11',
+                'Lab 1',
+                'Lab 2',
+                'Lab 8',
+                'Lab 9',
+                'Anfiteatro'
+            ];
+
+            ?>
+
+            <?php foreach ($salasDisponiveis as $sala): ?>
+
+                <label class="sala-opcao">
+
+                    <input
+                        type="checkbox"
+                        name="salas[]"
+                        value="<?= htmlspecialchars($sala) ?>">
+
+                    <span>
+
+                        <i class="bi bi-door-open"></i>
+
+                        <?= htmlspecialchars($sala) ?>
+
+                    </span>
+
+                </label>
+
+            <?php endforeach; ?>
+
+        </div>
+
+        <p
+            id="erroSalas"
+            class="erro-salas">
+
+            Selecione pelo menos uma sala.
+
+        </p>
+
+    </div>
+
+    <div
+        id="resumoDistribuicao"
+        class="resumo-distribuicao">
+
+        <div>
+
+            <span>Inscritos</span>
+
+            <strong>
+                <?= $totalInscritos ?>
+            </strong>
+
+        </div>
+
+        <div>
+
+            <span>Grupos previstos</span>
+
+            <strong id="totalGruposPrevistos">
+                <?= (int) ceil($totalInscritos / 4) ?>
+            </strong>
+
+        </div>
+
+        <div>
+
+            <span>Salas</span>
+
+            <strong id="totalSalasResumo">
+                0
+            </strong>
+
+        </div>
+
+        <div>
+
+            <span>Média por sala</span>
+
+            <strong id="mediaGruposSala">
+                —
+            </strong>
+
+        </div>
+
+    </div>
+
+</div>
             <div class="modal-acoes">
 
                 <button
@@ -1002,8 +1122,35 @@ const fecharModalLista =
 const cancelarModalLista =
     document.getElementById('cancelarModalLista');
 
-const campoQuantidadeGrupo =
-    document.getElementById('campoQuantidadeGrupo');
+const configuracoesGrupos =
+    document.getElementById('configuracoesGrupos');
+
+const quantidadeGrupo =
+    document.getElementById('quantidade_grupo');
+
+const salasCheckbox =
+    document.querySelectorAll('input[name="salas[]"]');
+
+const quantidadeSalasSelecionadas =
+    document.getElementById('quantidadeSalasSelecionadas');
+
+const totalGruposPrevistos =
+    document.getElementById('totalGruposPrevistos');
+
+const totalSalasResumo =
+    document.getElementById('totalSalasResumo');
+
+const mediaGruposSala =
+    document.getElementById('mediaGruposSala');
+
+const erroSalas =
+    document.getElementById('erroSalas');
+
+const formGerarLista =
+    document.getElementById('formGerarLista');
+
+const totalInscritos =
+    <?= (int) $totalInscritos ?>;
 
 const opcoesOrganizacao =
     document.querySelectorAll(
@@ -1034,23 +1181,84 @@ function fecharModal() {
     document.body.classList.remove('modal-aberto');
 }
 
-function atualizarQuantidadeGrupo() {
+function gruposMistosSelecionados() {
 
     const opcaoSelecionada =
         document.querySelector(
             'input[name="organizacao"]:checked'
         );
 
-    if (
+    return (
         opcaoSelecionada &&
         opcaoSelecionada.value === 'grupos_mistos'
-    ) {
+    );
+}
 
-        campoQuantidadeGrupo.classList.add('visivel');
+function atualizarConfiguracoesGrupos() {
+
+    if (gruposMistosSelecionados()) {
+
+        configuracoesGrupos.classList.add('visivel');
 
     } else {
 
-        campoQuantidadeGrupo.classList.remove('visivel');
+        configuracoesGrupos.classList.remove('visivel');
+        erroSalas.classList.remove('visivel');
+
+    }
+
+    atualizarResumoDistribuicao();
+}
+
+function obterSalasSelecionadas() {
+
+    return Array.from(salasCheckbox).filter(
+        function (checkbox) {
+            return checkbox.checked;
+        }
+    );
+}
+
+function atualizarResumoDistribuicao() {
+
+    const integrantesPorGrupo =
+        Number(quantidadeGrupo.value);
+
+    const gruposPrevistos =
+        Math.ceil(totalInscritos / integrantesPorGrupo);
+
+    const salasSelecionadas =
+        obterSalasSelecionadas();
+
+    const totalSalas =
+        salasSelecionadas.length;
+
+    totalGruposPrevistos.textContent =
+        gruposPrevistos;
+
+    totalSalasResumo.textContent =
+        totalSalas;
+
+    quantidadeSalasSelecionadas.textContent =
+        totalSalas === 1
+            ? '1 selecionada'
+            : totalSalas + ' selecionadas';
+
+    if (totalSalas > 0) {
+
+        const media =
+            Math.ceil(gruposPrevistos / totalSalas);
+
+        mediaGruposSala.textContent =
+            media === 1
+                ? '1 grupo'
+                : media + ' grupos';
+
+        erroSalas.classList.remove('visivel');
+
+    } else {
+
+        mediaGruposSala.textContent = '—';
 
     }
 }
@@ -1102,10 +1310,51 @@ opcoesOrganizacao.forEach(function (opcao) {
 
     opcao.addEventListener(
         'change',
-        atualizarQuantidadeGrupo
+        atualizarConfiguracoesGrupos
     );
 
 });
+
+quantidadeGrupo.addEventListener(
+    'change',
+    atualizarResumoDistribuicao
+);
+
+salasCheckbox.forEach(function (checkbox) {
+
+    checkbox.addEventListener(
+        'change',
+        atualizarResumoDistribuicao
+    );
+
+});
+
+formGerarLista.addEventListener(
+    'submit',
+    function (evento) {
+
+        if (
+            gruposMistosSelecionados() &&
+            obterSalasSelecionadas().length === 0
+        ) {
+
+            evento.preventDefault();
+
+            erroSalas.classList.add('visivel');
+
+            document.querySelector(
+                '.selecao-salas'
+            ).scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+
+        }
+
+    }
+);
+
+atualizarConfiguracoesGrupos();
 
 atualizarQuantidadeGrupo();
 
