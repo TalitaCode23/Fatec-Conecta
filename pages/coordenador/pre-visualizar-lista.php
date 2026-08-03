@@ -460,11 +460,6 @@ if (
 
     foreach ($grupos as $indice => &$grupo) {
 
-        /*
-        Exemplo:
-        10 grupos e 5 salas = 2 grupos em cada sala.
-        */
-
         $indiceSala = (int) floor(
             $indice * $quantidadeSalas / $totalGrupos
         );
@@ -486,6 +481,31 @@ $nomeOrganizacao =
 
 $dataGeracao =
     date('d/m/Y H:i');
+
+$tokenPdf = bin2hex(random_bytes(16));
+
+$_SESSION['listas_pdf'][$tokenPdf] = [
+    'evento' => $evento,
+    'organizacao' => $organizacao,
+    'nome_organizacao' => $nomeOrganizacao,
+    'quantidade_grupo' => $quantidadeGrupo,
+    'salas_selecionadas' => $salasSelecionadas,
+    'grupos' => $grupos,
+    'lista_organizada' => $listaOrganizada,
+    'total_inscritos' => $totalInscritos,
+    'total_grupos' => $totalGrupos,
+    'data_geracao' => $dataGeracao
+];
+
+if (count($_SESSION['listas_pdf']) > 10) {
+
+    $_SESSION['listas_pdf'] = array_slice(
+        $_SESSION['listas_pdf'],
+        -10,
+        null,
+        true
+    );
+}
 
 ?>
 
@@ -601,16 +621,15 @@ $dataGeracao =
 
                 </button>
 
-                <button
-                    type="button"
-                    class="botao-pdf"
-                    disabled>
+                <a
+                   href="../../actions/gerar-pdf-lista.php?token=<?= urlencode($tokenPdf) ?>"
+                   class="botao-pdf">
 
-                    <i class="bi bi-file-earmark-pdf"></i>
+                   <i class="bi bi-file-earmark-pdf"></i>
 
-                    Baixar PDF
+                Baixar PDF
 
-                </button>
+                </a>
 
             </div>
 

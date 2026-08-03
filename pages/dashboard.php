@@ -10,6 +10,7 @@ if (!isset($_SESSION['usuario_id'])) {
 require_once "../config/conexao.php";
 
 $usuarioId = (int) $_SESSION['usuario_id'];
+$perfilUsuario = $_SESSION['usuario_perfil'] ?? 'aluno';
 
 $sqlEventosDisponiveis = $pdo->query("
     SELECT COUNT(*)
@@ -33,23 +34,38 @@ $sqlMinhasInscricoes->execute([
 $totalMinhasInscricoes =
     (int) $sqlMinhasInscricoes->fetchColumn();
 
-$sqlProximosEventos = $pdo->prepare("
-    SELECT COUNT(*)
-    FROM inscricoes AS i
+$totalEventosCadastrados = 0;
+$totalInscritosGeral = 0;
+$totalEventosAbertos = 0;
 
-    INNER JOIN eventos AS e
-        ON e.id = i.evento_id
+if (in_array($perfilUsuario, ['coordenador', 'professor'], true)) {
 
-    WHERE i.usuario_id = ?
-      AND e.data_evento >= CURDATE()
-");
+    $sqlEventosCadastrados = $pdo->query("
+        SELECT COUNT(*)
+        FROM eventos
+    ");
 
-$sqlProximosEventos->execute([
-    $usuarioId
-]);
+    $totalEventosCadastrados =
+        (int) $sqlEventosCadastrados->fetchColumn();
 
-$totalProximosEventos =
-    (int) $sqlProximosEventos->fetchColumn();
+    $sqlTotalInscritos = $pdo->query("
+        SELECT COUNT(*)
+        FROM inscricoes
+    ");
+
+    $totalInscritosGeral =
+        (int) $sqlTotalInscritos->fetchColumn();
+
+    $sqlEventosAbertos = $pdo->query("
+        SELECT COUNT(*)
+        FROM eventos
+        WHERE data_limite >= CURDATE()
+          AND data_evento >= CURDATE()
+    ");
+
+    $totalEventosAbertos =
+        (int) $sqlEventosAbertos->fetchColumn();
+}
 
 ?>
 
@@ -88,37 +104,69 @@ $totalProximosEventos =
 
         <div class="cards">
 
-            <div class="card">
+    <?php if (
+        in_array(
+            $perfilUsuario,
+            ['coordenador', 'professor'],
+            true
+        )
+    ): ?>
 
-                <h3>Eventos Disponíveis</h3>
+        <div class="card">
 
-                <span>
-                    <?= $totalEventosDisponiveis ?>
-                </span>
+            <h3>Eventos Cadastrados</h3>
 
-            </div>
-
-            <div class="card">
-
-                <h3>Minhas Inscrições</h3>
-
-                <span>
-                    <?= $totalMinhasInscricoes ?>
-                </span>
-
-            </div>
-
-            <div class="card">
-
-                <h3>Próximos Eventos</h3>
-
-                <span>
-                    <?= $totalProximosEventos ?>
-                </span>
-
-            </div>
+            <span>
+                <?= $totalEventosCadastrados ?>
+            </span>
 
         </div>
+
+        <div class="card">
+
+            <h3>Total de Inscritos</h3>
+
+            <span>
+                <?= $totalInscritosGeral ?>
+            </span>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Inscrições Abertas</h3>
+
+            <span>
+                <?= $totalEventosAbertos ?>
+            </span>
+
+        </div>
+
+    <?php else: ?>
+
+        <div class="card">
+
+            <h3>Eventos Disponíveis</h3>
+
+            <span>
+                <?= $totalEventosDisponiveis ?>
+            </span>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Minhas Inscrições</h3>
+
+            <span>
+                <?= $totalMinhasInscricoes ?>
+            </span>
+
+        </div>
+
+    <?php endif; ?>
+
+</div>
 
         <div class="calendario">
 
