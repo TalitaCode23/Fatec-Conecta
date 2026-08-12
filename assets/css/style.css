@@ -11,7 +11,6 @@ body{
     background-repeat:no-repeat;
     background-size:100% 100%;
     background-position:center;
-
     display:flex;
     justify-content:center;
     align-items:center;
@@ -24,7 +23,6 @@ body{
 }
 
 .card{
-
     width:430px;
     background:rgba(255,255,255,0.95);
     backdrop-filter:blur(5px);
@@ -36,7 +34,6 @@ body{
 
 
 .card form{
-
     display:flex;
     flex-direction:column;
     gap:15px;
@@ -44,7 +41,6 @@ body{
 }
 
 .card input{
-
     width:100%;
     padding:15px;
     border:none;
@@ -54,7 +50,6 @@ body{
 }
 
 .card button{
-
     background:#c61f1f;
     color:#fff;
     border:none;
@@ -67,13 +62,11 @@ body{
 }
 
 .card button:hover{
-
     transform:translateY(-2px);
 
 }
 
 .card a{
-
     display:block;
     margin-top:20px;
     text-align:center;
@@ -176,31 +169,36 @@ body{
 
 }
 
-.check-termo{
-    margin:10px 0;
-    display:flex;
-    align-items:center;
-    gap:8px;
-    font-size:12px;
-    flex-wrap: nowrap;
-}
-
-.check-termo input{
-    flex-shrink: 0;
-    width: auto !important;
-}
-
-.texto-termo{
+label.check-termo {
     display: flex;
     align-items: center;
-    gap: 5px;
-   
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 8px;
+    width: 100%;
+    margin: 10px 0;
 }
 
-.check-termo a{
-    color:#c61f1f;
-    text-decoration:none;
-    font-weight:600;
+label.check-termo input[type="checkbox"] {
+    width: 16px ;
+    height: 16px;
+    margin: 0 ;
+    flex-shrink: 0;
+}
+
+.texto-termo {
+    display: inline ;
+    white-space: nowrap;
+}
+
+.texto-termo a {
+    display: inline ;
+    width: auto ;
+    margin: 0 ;
+    padding: 0 ;
+    color: #c61f1f;
+    text-decoration: none;
+    font-weight: 600;
 }
 
 .check-termo a:hover{

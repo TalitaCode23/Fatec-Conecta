@@ -38,7 +38,22 @@ $dataEvento = $_POST['data_evento'] ?? '';
 $horario = $_POST['horario'] ?? '';
 $dataLimite = $_POST['data_limite'] ?? '';
 $tipoInscricao = $_POST['tipo_inscricao'] ?? '';
+
 $criadoPor = (int) $_SESSION['usuario_id'];
+
+$certificado = isset($_POST['certificado'])
+    ? (int) $_POST['certificado']
+    : 0;
+
+$cargaHoraria = (
+    isset($_POST['carga_horaria']) &&
+    $_POST['carga_horaria'] !== ''
+)
+    ? (int) $_POST['carga_horaria']
+    : null;
+
+$textoCertificado =
+    trim($_POST['texto_certificado'] ?? '');
 
 $erros = [];
 
@@ -74,15 +89,44 @@ if (
         true
     )
 ) {
-    $erros[] = 'Selecione um tipo de inscrição válido.';
+    $erros[] =
+        'Selecione um tipo de inscrição válido.';
 }
 
 if (
     $dataEvento !== '' &&
     $dataLimite !== '' &&
-    strtotime($dataLimite) > strtotime($dataEvento)
+    strtotime($dataLimite) >
+    strtotime($dataEvento)
 ) {
-    $erros[] = 'A data limite não pode ser posterior à data do evento.';
+    $erros[] =
+        'A data limite não pode ser posterior à data do evento.';
+}
+
+if (
+    !in_array(
+        $certificado,
+        [0, 1],
+        true
+    )
+) {
+    $certificado = 0;
+}
+
+if ($certificado === 1) {
+
+    if (
+        !$cargaHoraria ||
+        $cargaHoraria <= 0
+    ) {
+        $erros[] =
+            'Informe a carga horária do evento para emissão do certificado.';
+    }
+
+} else {
+
+    $cargaHoraria = null;
+    $textoCertificado = '';
 }
 
 if (!empty($erros)) {
@@ -90,13 +134,21 @@ if (!empty($erros)) {
     $_SESSION['erros_evento'] = $erros;
 
     $_SESSION['dados_evento'] = [
+
         'nome' => $nome,
         'descricao' => $descricao,
         'tipo' => $tipo,
         'data_evento' => $dataEvento,
         'horario' => $horario,
         'data_limite' => $dataLimite,
-        'tipo_inscricao' => $tipoInscricao
+        'tipo_inscricao' =>
+            $tipoInscricao,
+        'certificado' =>
+            $certificado,
+        'carga_horaria' =>
+            $cargaHoraria,
+        'texto_certificado' =>
+            $textoCertificado
     ];
 
     header(
@@ -110,6 +162,7 @@ try {
 
     $sql = $pdo->prepare("
         INSERT INTO eventos (
+
             nome,
             descricao,
             tipo,
@@ -117,23 +170,53 @@ try {
             horario,
             data_limite,
             tipo_inscricao,
+            certificado,
+            carga_horaria,
+            texto_certificado,
             criado_por
+
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (
+            ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+        )
     ");
 
     $sql->execute([
+
         $nome,
-        $descricao !== '' ? $descricao : null,
+
+        $descricao !== ''
+            ? $descricao
+            : null,
+
         $tipo,
+
         $dataEvento,
+
         $horario,
+
         $dataLimite,
+
         $tipoInscricao,
+
+        $certificado,
+
+        $cargaHoraria,
+
+        $textoCertificado !== ''
+            ? $textoCertificado
+            : null,
+
         $criadoPor
     ]);
 
-    unset($_SESSION['dados_evento']);
+    unset(
+        $_SESSION['dados_evento']
+    );
+
+    unset(
+        $_SESSION['erros_evento']
+    );
 
     header(
         "Location: ../pages/coordenador/cadastrar-evento.php?sucesso=1"
@@ -145,6 +228,33 @@ try {
 
     $_SESSION['erros_evento'] = [
         'Não foi possível cadastrar o evento.'
+    ];
+
+    $_SESSION['dados_evento'] = [
+
+        'nome' => $nome,
+
+        'descricao' => $descricao,
+
+        'tipo' => $tipo,
+
+        'data_evento' => $dataEvento,
+
+        'horario' => $horario,
+
+        'data_limite' => $dataLimite,
+
+        'tipo_inscricao' =>
+            $tipoInscricao,
+
+        'certificado' =>
+            $certificado,
+
+        'carga_horaria' =>
+            $cargaHoraria,
+
+        'texto_certificado' =>
+            $textoCertificado
     ];
 
     header(

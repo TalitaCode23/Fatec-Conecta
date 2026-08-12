@@ -22,12 +22,6 @@ if (
     exit();
 }
 
-/*
-|--------------------------------------------------------------------------
-| Validar evento
-|--------------------------------------------------------------------------
-*/
-
 $eventoId = filter_input(
     INPUT_GET,
     'id',
@@ -38,12 +32,6 @@ if (!$eventoId) {
     header("Location: gerenciar-eventos.php?erro=evento");
     exit();
 }
-
-/*
-|--------------------------------------------------------------------------
-| Buscar evento
-|--------------------------------------------------------------------------
-*/
 
 $sqlEvento = $pdo->prepare("
     SELECT
@@ -68,12 +56,6 @@ if (!$evento) {
     header("Location: gerenciar-eventos.php?erro=evento");
     exit();
 }
-
-/*
-|--------------------------------------------------------------------------
-| Filtros
-|--------------------------------------------------------------------------
-*/
 
 $pesquisa = trim($_GET['pesquisa'] ?? '');
 $semestre = trim($_GET['semestre'] ?? '');
@@ -132,12 +114,6 @@ $stmtInscritos->execute($parametros);
 
 $inscritos = $stmtInscritos->fetchAll(PDO::FETCH_ASSOC);
 
-/*
-|--------------------------------------------------------------------------
-| Estatísticas gerais do evento
-|--------------------------------------------------------------------------
-*/
-
 $sqlEstatisticas = $pdo->prepare("
     SELECT
         COUNT(*) AS total_inscritos,
@@ -161,12 +137,6 @@ $totalSemestres = (int) (
     $estatisticas['total_semestres'] ?? 0
 );
 
-/*
-|--------------------------------------------------------------------------
-| Semestres disponíveis para filtro
-|--------------------------------------------------------------------------
-*/
-
 $sqlSemestres = $pdo->prepare("
     SELECT DISTINCT semestre
     FROM inscricoes
@@ -188,12 +158,6 @@ $sqlSemestres->execute([$eventoId]);
 
 $semestresDisponiveis =
     $sqlSemestres->fetchAll(PDO::FETCH_COLUMN);
-
-/*
-|--------------------------------------------------------------------------
-| Quantidade de inscritos por semestre
-|--------------------------------------------------------------------------
-*/
 
 $sqlDistribuicao = $pdo->prepare("
     SELECT
@@ -793,8 +757,6 @@ $distribuicaoSemestres =
 
 </div>
 
-<!-- MODAL GERAR LISTA -->
-
 <div
     id="modalGerarLista"
     class="modal-exclusao"
@@ -825,6 +787,14 @@ $distribuicaoSemestres =
         <h2 id="tituloModalLista">
             Gerar Lista de Inscritos
         </h2>
+        <a
+           href="controle-presenca.php?id=<?= $eventoId ?>"
+           class="botao-presenca">
+
+             <i class="bi bi-check2-square"></i>
+
+            Controle de Presença
+        </a>
 
         <p class="modal-texto">
             Escolha como os participantes devem ser organizados.

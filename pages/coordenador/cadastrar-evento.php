@@ -351,6 +351,96 @@ $tipoInscricaoSelecionado =
                     </div>
 
                 </div>
+                <div class="form-group">
+
+    <label>Certificado</label>
+
+    <div class="radio-group">
+
+        <label class="radio-card">
+
+            <input
+                type="radio"
+                name="certificado"
+                value="1"
+                id="certificadoSim">
+
+            <span>
+
+                <strong>Sim</strong>
+
+                <small>
+                    O evento permitirá emissão de certificados.
+                </small>
+
+            </span>
+
+        </label>
+
+        <label class="radio-card">
+
+            <input
+                type="radio"
+                name="certificado"
+                value="0"
+                id="certificadoNao"
+                checked>
+
+            <span>
+
+                <strong>Não</strong>
+
+                <small>
+                    O evento não terá certificado.
+                </small>
+
+            </span>
+
+        </label>
+
+    </div>
+
+</div>
+
+<div
+    id="camposCertificado"
+    class="campos-certificado">
+
+    <div class="form-group">
+
+        <label for="carga_horaria">
+            Carga Horária
+        </label>
+
+        <input
+            type="number"
+            id="carga_horaria"
+            name="carga_horaria"
+            min="1"
+            placeholder="Ex: 4">
+
+        <small>
+            Informe a quantidade de horas do evento.
+        </small>
+
+    </div>
+
+    <div class="form-group">
+
+        <label for="texto_certificado">
+            Texto complementar
+        </label>
+
+        <textarea
+            id="texto_certificado"
+            name="texto_certificado"
+            rows="4"
+            maxlength="500"
+            placeholder="Texto opcional para complementar o certificado."></textarea>
+
+    </div>
+
+</div>
 
                 <div class="form-actions">
 
@@ -383,15 +473,17 @@ $tipoInscricaoSelecionado =
 <script>
 
 const dataEvento =
-document.getElementById('data_evento');
+    document.getElementById('data_evento');
 
 const dataLimite =
-document.getElementById('data_limite');
+    document.getElementById('data_limite');
 
 function atualizarDataLimite() {
 
     if (!dataEvento.value) {
+
         dataLimite.removeAttribute('max');
+
         return;
     }
 
@@ -401,7 +493,9 @@ function atualizarDataLimite() {
         dataLimite.value &&
         dataLimite.value > dataEvento.value
     ) {
+
         dataLimite.value = '';
+
     }
 
 }
@@ -412,6 +506,59 @@ dataEvento.addEventListener(
 );
 
 atualizarDataLimite();
+
+const certificadoSim =
+    document.getElementById('certificadoSim');
+
+const certificadoNao =
+    document.getElementById('certificadoNao');
+
+const camposCertificado =
+    document.getElementById('camposCertificado');
+
+const cargaHoraria =
+    document.getElementById('carga_horaria');
+
+const textoCertificado =
+    document.getElementById('texto_certificado');
+
+
+function atualizarCamposCertificado() {
+
+    if (certificadoSim.checked) {
+
+        camposCertificado.classList.add('visivel');
+
+        cargaHoraria.required = true;
+
+    } else {
+
+
+        camposCertificado.classList.remove('visivel');
+
+        cargaHoraria.required = false;
+
+        cargaHoraria.value = '';
+
+        if (textoCertificado) {
+            textoCertificado.value = '';
+        }
+
+    }
+
+}
+
+certificadoSim.addEventListener(
+    'change',
+    atualizarCamposCertificado
+);
+
+certificadoNao.addEventListener(
+    'change',
+    atualizarCamposCertificado
+);
+
+atualizarCamposCertificado();
 
 </script>
 
