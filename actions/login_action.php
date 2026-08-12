@@ -32,8 +32,30 @@ if($sql->rowCount() == 1){
         $_SESSION['usuario_perfil'] =
         $usuario['perfil'];
 
-        header("Location: ../pages/dashboard.php");
-        exit();
+        if (
+    isset($_SESSION['presenca_token_pendente'])
+) {
+
+    $tokenPresenca =
+        $_SESSION['presenca_token_pendente'];
+
+    unset(
+        $_SESSION['presenca_token_pendente']
+    );
+
+    header(
+        "Location: ../pages/confirmar-presenca.php?token="
+        . urlencode($tokenPresenca)
+    );
+
+    exit();
+}
+
+header(
+    "Location: ../pages/dashboard.php"
+);
+
+exit();
 
     }
 
