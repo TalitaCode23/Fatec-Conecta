@@ -61,13 +61,28 @@ $perfil = $_SESSION['usuario_perfil'];
                 </a>
             </li>
 
+            <?php if (
+                 ($_SESSION['usuario_perfil'] ?? '') === 'aluno'
+            ): ?>
+
+            <li class="<?= basename($_SERVER['PHP_SELF']) === 'meus-certificados.php'
+                       ? 'ativo'
+                       : '' ?>">
+
+                <a href="/fatec-conecta/pages/meus-certificados.php">
+                 🎓<span>Meus Certificados</span>
+                </a>
+            </li>
+
+            <?php endif; ?>
+
             <li class="<?= basename($_SERVER['PHP_SELF']) == 'perfil.php' ? 'ativo' : '' ?>">
                 <a href="/fatec-conecta/pages/perfil.php">
                     👤 <span>Perfil</span>
                 </a>
             </li>
 
-        <?php endif; ?>
+            <?php endif; ?>
 
             <li>
                 <a href="/fatec-conecta/config/logout.php">

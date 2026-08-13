@@ -243,7 +243,7 @@ $totalPendentes =
 
         <i class="bi bi-check-circle"></i>
 
-        QR Codes ativados com sucesso.
+        QrCodes ativados com sucesso.
 
     </div>
 
@@ -269,6 +269,55 @@ $totalPendentes =
         <i class="bi bi-exclamation-circle"></i>
 
         Não foi possível ativar os QR Codes.
+
+    </div>
+
+<?php endif; ?>
+
+<?php if (isset($_GET['qr_encerrado'])): ?>
+
+    <div class="mensagem sucesso">
+
+        <i class="bi bi-check-circle"></i>
+
+        QrCodes encerrados com sucesso.
+
+    </div>
+
+<?php endif; ?>
+
+<?php if (isset($_GET['certificados'])): ?>
+
+    <div class="mensagem sucesso">
+
+        <i class="bi bi-award"></i>
+
+        Certificados gerados com sucesso.
+
+    </div>
+
+<?php endif; ?>
+
+<?php if (
+    isset($_GET['erro_certificado']) &&
+    $_GET['erro_certificado'] === 'sem_presentes'
+): ?>
+
+    <div class="mensagem erro">
+
+        <i class="bi bi-exclamation-circle"></i>
+
+        Nenhum aluno possui presença confirmada.
+
+    </div>
+
+<?php elseif (isset($_GET['erro_certificado'])): ?>
+
+    <div class="mensagem erro">
+
+        <i class="bi bi-exclamation-circle"></i>
+
+        Não foi possível gerar os certificados.
 
     </div>
 
@@ -410,6 +459,35 @@ $totalPendentes =
 
         <?php endif; ?>
 
+        <?php if (
+    (int) $evento['certificado'] === 1 &&
+    $totalPresentes > 0
+): ?>
+
+    <form
+        action="../../actions/gerar-certificados.php"
+        method="POST">
+
+        <input
+            type="hidden"
+            name="evento_id"
+            value="<?= $eventoId ?>">
+
+        <button
+            type="submit"
+            class="botao-gerar-certificados"
+            onclick="return confirm('Deseja gerar os certificados dos alunos presentes?')">
+
+            <i class="bi bi-award"></i>
+
+            Gerar Certificados
+
+        </button>
+
+    </form>
+
+<?php endif; ?>
+
 <section class="qr-presenca-container">
 
     <div class="qr-presenca-cabecalho">
@@ -513,7 +591,6 @@ $totalPendentes =
 
         </div>
 
-
         <div
             class="erro-qr-salas"
             id="erroQrSalas">
@@ -521,7 +598,6 @@ $totalPendentes =
             Selecione pelo menos uma sala.
 
         </div>
-
 
         <div class="qr-presenca-acoes">
 
@@ -531,7 +607,7 @@ $totalPendentes =
 
                 <i class="bi bi-qr-code-scan"></i>
 
-                Ativar QR Codes
+                Ativar QrCodes
 
             </button>
 
@@ -541,13 +617,40 @@ $totalPendentes =
 
     <?php if (!empty($qrSalas)): ?>
 
+    <form
+        action="../../actions/encerrar-qr-presenca.php"
+        method="POST"
+        class="form-encerrar-qr">
+
+        <input
+            type="hidden"
+            name="evento_id"
+            value="<?= $eventoId ?>">
+
+        <button
+            type="submit"
+            class="botao-encerrar-qr"
+            onclick="return confirm('Deseja encerrar todos os QR Codes deste evento?')">
+
+            <i class="bi bi-stop-circle"></i>
+
+            Encerrar QrCodes
+
+        </button>
+
+    </form>
+
+<?php endif; ?>
+
+    <?php if (!empty($qrSalas)): ?>
+
     <div class="qr-ativos-container">
 
         <div class="qr-ativos-titulo">
 
             <div>
                 <strong>
-                    QR Codes das salas
+                    QrCodes das salas
                 </strong>
 
                 <small>

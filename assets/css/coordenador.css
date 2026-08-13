@@ -2443,7 +2443,6 @@ body.modal-aberto{
 .qr-ativos-container{
     margin-top:22px;
     padding-top:20px;
-
     border-top:1px solid #e3e6e8;
 }
 
@@ -2560,4 +2559,49 @@ body.modal-aberto{
     .lista-qr-salas{
         grid-template-columns:1fr;
     }
+}
+.form-encerrar-qr{
+    display:flex;
+    justify-content:flex-end;
+    margin-top:16px;
+}
+
+.botao-encerrar-qr{
+    min-height:40px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:9px 15px;
+    border:1px solid #a51e1e;
+    border-radius:9px;
+    background:#fff;
+    color:#a51e1e;
+    font-size:12px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.botao-encerrar-qr:hover{
+    background:#fdeaea;
+}
+.botao-gerar-certificados{
+    min-height:42px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:9px 16px;
+    border:1px solid #17314f;
+    border-radius:9px;
+    background:#17314f;
+    color:#fff;
+    font-size:12px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.botao-gerar-certificados:hover{
+    background:#0f263d;
 }

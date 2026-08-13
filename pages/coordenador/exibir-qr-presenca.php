@@ -145,9 +145,8 @@ if ($qrAtivo) {
 
 
 /*
-|--------------------------------------------------------------------------
 | Montar URL que será lida pelo celular
-|--------------------------------------------------------------------------
+|
 |
 | IMPORTANTE:
 | usamos o mesmo HOST utilizado para abrir o sistema.
@@ -157,7 +156,6 @@ if ($qrAtivo) {
 | http://192.168.0.15/fatec-conecta/
 |
 | o QR também utilizará 192.168.0.15.
-|--------------------------------------------------------------------------
 */
 
 $protocolo = 'http';
@@ -210,7 +208,7 @@ $expiraTimestamp =
         content="width=device-width, initial-scale=1.0">
 
     <title>
-        QR Code de Presença | FATEC Conecta
+        QrCode de Presença | FATEC Conecta
     </title>
 
     <link
@@ -227,38 +225,28 @@ $expiraTimestamp =
 
         body{
             min-height:100vh;
-
             display:flex;
             align-items:center;
             justify-content:center;
-
             padding:30px;
-
             background:#f3f5f7;
-
             font-family:
                 "Segoe UI",
                 Arial,
                 sans-serif;
-
             color:#30383e;
         }
 
         .qr-tela{
             width:100%;
             max-width:950px;
-
             display:grid;
             grid-template-columns:
                 minmax(0, 1fr)
                 minmax(320px, .85fr);
-
             overflow:hidden;
-
             background:#fff;
-
             border-radius:24px;
-
             box-shadow:
                 0 15px 45px
                 rgba(0,0,0,.12);
@@ -274,31 +262,23 @@ $expiraTimestamp =
 
         .qr-marca{
             margin-bottom:25px;
-
             color:#b80000;
-
             font-size:13px;
             font-weight:800;
-
             text-transform:uppercase;
             letter-spacing:1px;
         }
 
         .qr-info h1{
             margin-bottom:10px;
-
             color:#202b34;
-
             font-size:34px;
-
             line-height:1.2;
         }
 
         .qr-evento{
             margin-bottom:28px;
-
             color:#707b83;
-
             font-size:16px;
         }
 
@@ -306,17 +286,12 @@ $expiraTimestamp =
             display:inline-flex;
             align-items:center;
             gap:10px;
-
             width:max-content;
-
             margin-bottom:25px;
             padding:10px 16px;
-
             border-radius:30px;
-
             background:#fdeaea;
             color:#b80000;
-
             font-size:15px;
             font-weight:800;
         }
@@ -331,31 +306,24 @@ $expiraTimestamp =
             display:flex;
             align-items:flex-start;
             gap:11px;
-
             color:#626d75;
-
             font-size:14px;
             line-height:1.5;
         }
 
         .qr-instrucao i{
             margin-top:2px;
-
             color:#b80000;
-
             font-size:17px;
         }
 
         .qr-area{
             min-height:620px;
-
             display:flex;
             flex-direction:column;
             align-items:center;
             justify-content:center;
-
             padding:40px;
-
             background:#17314f;
         }
 
@@ -363,102 +331,71 @@ $expiraTimestamp =
             display:inline-flex;
             align-items:center;
             gap:7px;
-
             margin-bottom:18px;
             padding:7px 12px;
-
             border-radius:20px;
-
             background:rgba(255,255,255,.12);
             color:#fff;
-
             font-size:11px;
             font-weight:800;
-
             text-transform:uppercase;
         }
 
         .qr-status .bolinha{
             width:8px;
             height:8px;
-
             border-radius:50%;
-
             background:#58d68d;
         }
 
         .qr-imagem{
             width:310px;
             height:310px;
-
             display:flex;
             align-items:center;
             justify-content:center;
-
             padding:15px;
-
             border-radius:18px;
-
             background:#fff;
         }
 
         .qr-imagem img{
             display:block;
-
             width:100%;
             height:100%;
-
             object-fit:contain;
         }
 
         .qr-tempo-label{
             margin-top:22px;
-
             color:rgba(255,255,255,.72);
-
             font-size:12px;
         }
 
         .qr-tempo{
             margin-top:5px;
-
             color:#fff;
-
             font-size:31px;
             font-weight:800;
-
             letter-spacing:1px;
         }
 
         .qr-aviso{
             max-width:320px;
-
             margin-top:17px;
-
             color:rgba(255,255,255,.68);
-
             text-align:center;
-
             font-size:11px;
             line-height:1.5;
         }
 
-        /* ==============================
-           QR INATIVO
-        ============================== */
-
         .qr-inativo{
             width:100%;
             max-width:700px;
-
             padding:50px;
-
             background:#fff;
-
             border-radius:20px;
-
             text-align:center;
-
             box-shadow:
                 0 10px 35px
                 rgba(0,0,0,.10);
@@ -466,27 +403,20 @@ $expiraTimestamp =
 
         .qr-inativo i{
             display:block;
-
             margin-bottom:18px;
-
             color:#a3abb0;
-
             font-size:60px;
         }
 
         .qr-inativo h1{
             margin-bottom:8px;
-
             color:#30383e;
-
             font-size:27px;
         }
 
         .qr-inativo p{
             margin-bottom:25px;
-
             color:#7a858c;
-
             font-size:14px;
         }
 
@@ -495,17 +425,12 @@ $expiraTimestamp =
             align-items:center;
             justify-content:center;
             gap:8px;
-
             padding:11px 18px;
-
             border-radius:9px;
-
             background:#b80000;
             color:#fff;
-
             font-size:13px;
             font-weight:700;
-
             text-decoration:none;
         }
 
@@ -553,7 +478,7 @@ $expiraTimestamp =
         <i class="bi bi-qr-code"></i>
 
         <h1>
-            QR Code encerrado
+            QrCode encerrado
         </h1>
 
         <p>
@@ -658,7 +583,7 @@ $expiraTimestamp =
 
                 <span class="bolinha"></span>
 
-                QR Code ativo
+                QrCode ativo
 
             </div>
 
