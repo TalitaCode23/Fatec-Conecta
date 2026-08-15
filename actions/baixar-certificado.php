@@ -3,15 +3,20 @@
 session_start();
 
 if (!isset($_SESSION['usuario_id'])) {
+
     header("Location: ../pages/login.php");
+
     exit();
 }
+
 
 require_once "../config/conexao.php";
 require_once "../vendor/autoload.php";
 
+
 use Dompdf\Dompdf;
 use Dompdf\Options;
+
 
 $usuarioId = (int) $_SESSION['usuario_id'];
 
@@ -21,13 +26,20 @@ $certificadoId = filter_input(
     FILTER_VALIDATE_INT
 );
 
+
 if (!$certificadoId) {
-    header("Location: ../pages/meus-certificados.php?erro=certificado");
+
+    header(
+        "Location: ../pages/meus-certificados.php?erro=certificado"
+    );
+
     exit();
 }
 
 $sql = $pdo->prepare("
+
     SELECT
+
         c.id,
         c.codigo_validacao,
         c.data_emissao,
@@ -58,12 +70,17 @@ $sql = $pdo->prepare("
       AND i.presenca = 1
 
     LIMIT 1
+
 ");
 
+
 $sql->execute([
+
     $certificadoId,
     $usuarioId
+
 ]);
+
 
 $certificado = $sql->fetch(
     PDO::FETCH_ASSOC
@@ -78,12 +95,12 @@ if (!$certificado) {
     exit();
 }
 
-
 $nomeAluno = htmlspecialchars(
     $certificado['aluno_nome'],
     ENT_QUOTES,
     'UTF-8'
 );
+
 
 $nomeEvento = htmlspecialchars(
     $certificado['evento_nome'],
@@ -91,56 +108,86 @@ $nomeEvento = htmlspecialchars(
     'UTF-8'
 );
 
+
 $codigoValidacao = htmlspecialchars(
     $certificado['codigo_validacao'],
     ENT_QUOTES,
     'UTF-8'
 );
 
+
 $dataEvento = date(
     'd/m/Y',
-    strtotime($certificado['data_evento'])
+    strtotime(
+        $certificado['data_evento']
+    )
 );
+
 
 $dataEmissao = date(
     'd/m/Y',
-    strtotime($certificado['data_emissao'])
+    strtotime(
+        $certificado['data_emissao']
+    )
 );
+
 
 $cargaHoraria =
     (int) $certificado['carga_horaria'];
 
-$textoComplementar = trim(
-    (string) (
-        $certificado['texto_certificado']
-        ?? ''
-    )
-);
-
-if ($textoComplementar !== '') {
-
-    $textoComplementar = nl2br(
-        htmlspecialchars(
-            $textoComplementar,
-            ENT_QUOTES,
-            'UTF-8'
-        )
-    );
-}
 
 if ($cargaHoraria > 0) {
 
-    $textoCarga =
-        'com carga horária total de <strong>'
-        . $cargaHoraria
-        . ($cargaHoraria === 1 ? ' hora' : ' horas')
-        . '</strong>';
+    $cargaTexto =
+        $cargaHoraria
+        . (
+            $cargaHoraria === 1
+            ? ' hora'
+            : ' horas'
+        );
 
 } else {
 
-    $textoCarga = '';
+    $cargaTexto =
+        'não informada';
 }
 
+$caminhoLogoFatec =
+    __DIR__
+    . '/../assets/img/logoFatec.jpg';
+
+
+$caminhoLogoCentro =
+    __DIR__
+    . '/../assets/img/logo-centro.jpg';
+
+
+$logoFatec = '';
+
+$logoCentro = '';
+
+if (file_exists($caminhoLogoFatec)) {
+
+    $logoFatec =
+        'data:image/jpeg;base64,'
+        . base64_encode(
+            file_get_contents(
+                $caminhoLogoFatec
+            )
+        );
+}
+
+
+if (file_exists($caminhoLogoCentro)) {
+
+    $logoCentro =
+        'data:image/jpeg;base64,'
+        . base64_encode(
+            file_get_contents(
+                $caminhoLogoCentro
+            )
+        );
+}
 
 $html = <<<HTML
 
@@ -154,7 +201,7 @@ $html = <<<HTML
 
 <style>
 
-   @page{
+@page{
     size:A4 landscape;
     margin:0;
 }
@@ -165,266 +212,398 @@ $html = <<<HTML
 
 html,
 body{
+    width:297mm;
+    height:210mm;
     margin:0;
     padding:0;
 }
 
 body{
     font-family:DejaVu Sans, sans-serif;
-    color:#28323a;
     background:#fff;
+    color:#34444b;
 }
 
 .certificado{
     position:relative;
-    width:100%;
-
-    /* aumenta a altura */
-    height:555px;
+    width:297mm;
+    height:210mm;
+    margin:0;
+    padding:0;
+    overflow:hidden;
     background:#fff;
-    page-break-inside:avoid;
 }
 
-.borda-externa{
+.borda-vermelha{
     position:absolute;
-    top:22px;
-    left:22px;
-    right:40px;
-
-    /* borda inferior mais para baixo */
-    bottom:1px;
-    border:2px solid #17314f;
+    top:3mm;
+    right:3mm;
+    bottom:3mm;
+    left:3mm;
+    border:1.5mm solid #a90000;
 }
 
-.borda-interna{
+.borda-azul{
     position:absolute;
-    top:29px;
-    left:29px;
-    right:47px;
-
-    /* acompanha a externa */
-    bottom:8px;
-    border:1px solid #b80000;
+    top:6mm;
+    right:6mm;
+    bottom:6mm;
+    left:6mm;
+    border:0.6mm solid #17314f;
 }
 
-.conteudo{
-    position:relative;
-    z-index:2;
-    width:100%;
-    padding:30px 85px 0 65px;
+.logo-fatec{
+    position:absolute;
+    top:16mm;
+    left:12mm;
+    width:40mm;
+    height:auto;
+}
+
+.logo-centro{
+    position:absolute;
+    top:17mm;
+    right:12mm;
+    width:55mm;
+    height:auto;
+}
+
+.titulo-area{
+    position:absolute;
+    top:18mm;
+    left:55mm;
+    right:55mm;
     text-align:center;
 }
 
-.instituicao{
-    margin:8px 0 10px;
-    color:#b80000;
-    font-size:13px;
-    font-weight:bold;
-    text-transform:uppercase;
-    letter-spacing:2px;
-}
-
-h1{
+.titulo{
     margin:0;
     color:#17314f;
-    font-size:40px;
+    font-size:39px;
     font-weight:bold;
-    letter-spacing:5px;
+    letter-spacing:7px;
 }
 
-.linha-titulo{
-    width:80px;
-    height:4px;
-    margin:14px auto 25px;
+.linha-vermelha{
+    width:20mm;
+    height:1mm;
+    margin:5mm auto 0;
     background:#b80000;
 }
 
-.introducao{
-    margin:0 0 12px;
-    color:#69747c;
-    font-size:15px;
+.conteudo{
+    position:absolute;
+    top:62mm;
+    left:20mm;
+    right:20mm;
+    text-align:center;
+}
+
+.certificamos{
+    margin:0 0 6mm;
+    color:#657179;
+    font-size:14px;
 }
 
 .nome-aluno{
-    margin:0 0 25px;
-    color:#202a32;
-    font-size:31px;
+    margin:0 0 8mm;
+    color:#26343c;
+    font-size:28px;
     font-weight:bold;
 }
 
-.texto{
-    width:760px;
+.descricao{
+    width:88%;
     margin:0 auto;
-    color:#4e5a62;
-    font-size:14px;
-    line-height:1.9;
+    color:#55636b;
+    font-size:13px;
+    line-height:2;
     text-align:center;
 }
 
-.texto strong{
-    color:#26323a;
-}
-
-.texto-complementar{
-    width:700px;
-    margin:14px auto 0;
-    color:#68737b;
-    font-size:11px;
-    line-height:1.5;
-}
-
-.rodape{
-    position:absolute;
-
-    left:90px;
-    right:105px;
-
-    /* quanto menor, mais para baixo */
-    bottom:25px;
-    text-align:center;
-}
-
-.assinatura{
-    width:280px;
-    margin:0 auto 18px;
-    padding-top:7px;
-    border-top:1px solid #626d75;
-    color:#455159;
-    font-size:9px;
-}
-
-.dados-validacao{
-    padding-top:9px;
-    border-top:1px solid #d9dfe2;
-    color:#7c878e;
-    font-size:8px;
-}
-
-.codigo{
-    color:#39444c;
+.descricao strong{
+    color:#27363e;
     font-weight:bold;
 }
+
+
+ .assinaturas{
+    position:absolute;
+    left:50%;
+    bottom:43mm;
+    width:190mm;
+    margin-left:-95mm;
+}
+
+.assinatura-esquerda{
+    position:absolute;
+    left:18mm;
+    width:58mm;
+    text-align:center;
+}
+
+.assinatura-direita{
+    position:absolute;
+    right:18mm;
+    width:58mm;
+    text-align:center;
+}
+
+.linha-assinatura{
+    width:100%;
+    margin-bottom:2mm;
+    border-top:0.3mm solid #68737a;
+}
+
+.tipo-assinatura{
+    margin-bottom:1mm;
+    color:#4d585f;
+    font-size:10px;
+    text-transform:uppercase;
+    text-align:center;
+}
+
+.nome-assinatura{
+    color:#707a80;
+    font-size:8px;
+    line-height:1.5;
+    text-align:center;
+}
+
+   .rodape {
+        position: absolute;
+        left: 95px;
+        right: 95px;
+        bottom: 35px;
+        padding-top: 8px;
+        border-top: 1px solid #cdd3d7;
+        color: #879198;
+        text-align: center;
+        font-size: 8px;
+    }
+
+
+    .codigo {
+
+        color: #3f4b53;
+        font-weight: bold;
+
+    }
 
 </style>
 
 </head>
 
+
 <body>
+
 
 <div class="certificado">
 
-    <div class="borda-externa"></div>
-    <div class="borda-interna"></div>
+    <div class="borda-vermelha"></div>
 
-    <div class="conteudo">
+    <div class="borda-azul"></div>
 
-        <div class="instituicao">
-            FATEC ARAÇATUBA
-        </div>
+HTML;
 
-        <h1>
+if ($logoFatec !== '') {
+
+    $html .= <<<HTML
+
+    <img
+        src="{$logoFatec}"
+        class="logo-fatec"
+        alt="Fatec Araçatuba">
+
+HTML;
+
+}
+
+if ($logoCentro !== '') {
+
+    $html .= <<<HTML
+
+    <img
+        src="{$logoCentro}"
+        class="logo-centro"
+        alt="Centro Paula Souza e Governo do Estado de São Paulo">
+
+HTML;
+
+}
+
+$html .= <<<HTML
+
+
+    <div class="titulo-area">
+
+
+        <h1 class="titulo">
+
             CERTIFICADO
+
         </h1>
 
-        <div class="linha-titulo"></div>
 
-        <p class="introducao">
-            Certificamos que
-        </p>
+        <div class="linha-vermelha"></div>
 
-        <div class="nome-aluno">
-            {$nomeAluno}
-        </div>
-
-        <p class="texto">
-
-           participou do evento
-
-        <strong>
-           “{$nomeEvento}”
-        </strong>,
-
-           realizado em
-
-        <strong>
-            {$dataEvento}
-        </strong>,
-
-           promovido pela
-
-        <strong>
-           Fatec Araçatuba Profº Fernando Amaral de Almeida Prado
-        </strong>
-
-HTML;
-
-if ($textoCarga !== '') {
-
-    $html .= <<<HTML
-
-            ,
-            {$textoCarga}
-
-HTML;
-}
-
-$html .= <<<HTML
-
-            .
-
-        </p>
-
-HTML;
-
-
-if ($textoComplementar !== '') {
-
-    $html .= <<<HTML
-
-        <div class="texto-complementar">
-            {$textoComplementar}
-        </div>
-
-HTML;
-}
-
-$html .= <<<HTML
-
-        <div class="rodape">
-
-            <div class="assinatura">
-
-                Coordenação responsável pelo evento
-
-            </div>
-
-            <div class="dados-validacao">
-
-                Emitido em {$dataEmissao}
-
-                &nbsp;&nbsp;|&nbsp;&nbsp;
-
-                Código de validação:
-
-                <span class="codigo">
-                    {$codigoValidacao}
-                </span>
-
-            </div>
-
-        </div>
 
     </div>
 
+
+    <div class="conteudo">
+
+
+        <p class="certificamos">
+
+            Certificamos que
+
+        </p>
+
+
+        <div class="nome-aluno">
+
+            {$nomeAluno}
+
+        </div>
+
+
+        <p class="descricao">
+
+            participou do evento
+
+            <strong>
+
+                “{$nomeEvento}”
+
+            </strong>,
+
+            realizado em
+
+            <strong>
+
+                {$dataEvento}
+
+            </strong>,
+
+            promovido pela
+
+            <strong>
+
+                Fatec Araçatuba
+                Profº Fernando Amaral de Almeida Prado
+
+            </strong>,
+
+            com carga horária total de
+
+            <strong>
+
+                {$cargaTexto}
+
+            </strong>.
+
+        </p>
+
+
+    </div>
+
+
+    <div class="assinaturas">
+
+
+        <div class="assinatura-esquerda">
+
+
+            <div class="linha-assinatura"></div>
+
+
+            <div class="tipo-assinatura">
+
+                INSTITUIÇÃO DE ENSINO
+
+            </div>
+
+
+            <div class="nome-assinatura">
+
+                Prof. Dr. Giuliano Pierre Estevam
+
+                <br>
+
+                Diretor da Fatec Araçatuba
+
+            </div>
+
+
+        </div>
+
+        <div class="assinatura-direita">
+
+
+            <div class="linha-assinatura"></div>
+
+
+            <div class="tipo-assinatura">
+
+                ALUNO(A) PARTICIPANTE
+
+            </div>
+
+
+            <div class="nome-assinatura">
+
+                {$nomeAluno}
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+    <div class="rodape">
+
+
+        Emitido em
+
+        {$dataEmissao}
+
+
+        &nbsp;&nbsp;
+
+        |
+
+        &nbsp;&nbsp;
+
+
+        Código de validação:
+
+
+        <span class="codigo">
+
+            {$codigoValidacao}
+
+        </span>
+
+
+    </div>
+
+
 </div>
 
+
 </body>
+
 
 </html>
 
 HTML;
 
 $options = new Options();
+
 
 $options->set(
     'defaultFont',
@@ -435,6 +614,7 @@ $options->set(
     'isRemoteEnabled',
     false
 );
+
 
 $dompdf = new Dompdf(
     $options
@@ -452,20 +632,57 @@ $dompdf->setPaper(
 
 $dompdf->render();
 
+$nomeArquivoEvento = iconv(
+    'UTF-8',
+    'ASCII//TRANSLIT//IGNORE',
+    $certificado['evento_nome']
+);
+
+
+$nomeArquivoEvento = preg_replace(
+    '/[^a-zA-Z0-9_-]/',
+    '_',
+    $nomeArquivoEvento
+);
+
+
+$nomeArquivoEvento = preg_replace(
+    '/_+/',
+    '_',
+    $nomeArquivoEvento
+);
+
+
+$nomeArquivoEvento = trim(
+    $nomeArquivoEvento,
+    '_'
+);
+
+
+if ($nomeArquivoEvento === '') {
+
+    $nomeArquivoEvento =
+        'evento';
+
+}
+
+
 $nomeArquivo =
     'certificado_'
-    . preg_replace(
-        '/[^a-zA-Z0-9_-]/',
-        '_',
-        $certificado['evento_nome']
-    )
+    . $nomeArquivoEvento
     . '.pdf';
 
 $dompdf->stream(
+
     $nomeArquivo,
+
     [
+
         'Attachment' => true
+
     ]
+
 );
+
 
 exit();
