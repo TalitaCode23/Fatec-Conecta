@@ -76,7 +76,6 @@ body{
 }
 
 .dashboard{
-
     background:white;
     padding:40px;
     border-radius:20px;
@@ -85,7 +84,6 @@ body{
 }
 
 .logout{
-
     display:inline-block;
     margin-top:20px;
     padding:12px 20px;
@@ -115,7 +113,6 @@ body{
 
 
 .modal{
-
     display:none;
     position:fixed;
     z-index:999;
@@ -128,7 +125,6 @@ body{
 }
 
 .modal-content{
-
     background:#fff;
     width:700px;
     max-width:90%;
@@ -141,7 +137,6 @@ body{
 }
 
 .close{
-
     position:absolute;
     right:20px;
     top:15px;
@@ -152,13 +147,11 @@ body{
 }
 
 .close:hover{
-
     color:#c61f1f;
 
 }
 
 .termo-scroll{
-
     margin-top:15px;
     max-height:350px;
     overflow-y:auto;

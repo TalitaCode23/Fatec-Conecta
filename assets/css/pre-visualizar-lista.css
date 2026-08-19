@@ -3,7 +3,6 @@
     align-items:center;
     justify-content:space-between;
     gap:20px;
-
     margin:28px 0 20px;
 }
 
@@ -11,9 +10,7 @@
     display:inline-flex;
     align-items:center;
     gap:8px;
-
     color:#b80000;
-
     font-size:13px;
     font-weight:700;
     text-decoration:none;
@@ -37,26 +34,20 @@
 .botao-imprimir,
 .botao-pdf{
     min-height:42px;
-
     display:inline-flex;
     align-items:center;
     justify-content:center;
     gap:7px;
-
     padding:9px 15px;
-
     border-radius:9px;
-
     font-size:12px;
     font-weight:700;
-
     cursor:pointer;
     transition:.2s;
 }
 
 .botao-secundario{
     border:1px solid #d9dde0;
-
     background:#fff;
     color:#505a61;
 }
@@ -67,7 +58,6 @@
 
 .botao-imprimir{
     border:1px solid #b80000;
-
     background:#fff;
     color:#b80000;
 }
@@ -78,44 +68,32 @@
 
 .botao-pdf{
     border:1px solid #b80000;
-
     background:#b80000;
     color:#fff;
 }
 
 .botao-pdf:disabled{
     border-color:#b9bec2;
-
     background:#b9bec2;
     color:#fff;
-
     cursor:not-allowed;
 }
 
-/* FOLHA */
-
 .folha-preview{
     width:100%;
-
     margin-bottom:40px;
     padding:27px;
-
     background:#fff;
     border-radius:14px;
-
     box-shadow:0 3px 15px rgba(0,0,0,.09);
 }
-
-/* CABEÇALHO */
 
 .cabecalho-documento{
     display:flex;
     align-items:center;
     gap:22px;
-
     margin-bottom:20px;
     padding-bottom:18px;
-
     border-bottom:2px solid #17314f;
 }
 
@@ -126,7 +104,6 @@
 
 .cabecalho-logo img{
     display:block;
-
     width:125px;
     max-width:100%;
     height:auto;
@@ -138,7 +115,6 @@
 
 .cabecalho-evento h1{
     margin-bottom:10px;
-
     color:#1d2c3c;
     font-size:24px;
 }
@@ -154,7 +130,6 @@
     display:inline-flex;
     align-items:center;
     gap:6px;
-
     color:#66737d;
     font-size:12px;
 }
@@ -162,8 +137,6 @@
 .informacoes-cabecalho i{
     color:#b80000;
 }
-
-/* TABELA */
 
 .tabela-scroll{
     width:100%;
@@ -173,34 +146,25 @@
 .tabela-grupos{
     width:100%;
     min-width:1000px;
-
     border-collapse:collapse;
     table-layout:fixed;
-
     border:1px solid #d5dadd;
 }
 
 .tabela-grupos th{
     padding:11px 12px;
-
     border:1px solid #d5dadd;
-
     background:#17314f;
     color:#fff;
-
     text-align:left;
-
     font-size:12px;
     font-weight:700;
 }
 
 .tabela-grupos td{
     padding:11px 12px;
-
     border:1px solid #dce0e3;
-
     vertical-align:middle;
-
     color:#343d44;
     font-size:12px;
 }
@@ -246,26 +210,19 @@
 
 .integrante-nome{
     min-width:0;
-
     overflow:hidden;
     text-overflow:ellipsis;
-
     color:#303a41;
     font-weight:600;
 }
 
 .integrante-semestre{
     flex-shrink:0;
-
     display:inline-flex;
-
     padding:3px 7px;
-
     border-radius:12px;
-
     background:#e7eaed;
     color:#4f5960;
-
     font-size:10px;
     font-weight:800;
     white-space:nowrap;
@@ -280,17 +237,13 @@
     font-weight:700;
 }
 
-/* RODAPÉ */
-
 .rodape-documento{
     display:flex;
     justify-content:flex-end;
     flex-wrap:wrap;
     gap:22px;
-
     margin-top:17px;
     padding-top:14px;
-
     border-top:1px solid #dfe3e5;
 }
 
@@ -302,8 +255,6 @@
 .rodape-documento strong{
     color:#343d44;
 }
-
-/* IMPRESSÃO */
 
 @media print{
 
@@ -325,20 +276,16 @@
     .layout,
     .conteudo{
         display:block !important;
-
         width:100% !important;
         min-height:auto !important;
-
         margin:0 !important;
         padding:0 !important;
     }
 
     .folha-preview{
         width:100%;
-
         margin:0;
         padding:0;
-
         border-radius:0;
         box-shadow:none;
     }
@@ -369,25 +316,20 @@
 
     .tabela-grupos th{
         padding:6px;
-
         background:#e9edf0 !important;
         color:#222 !important;
-
         font-size:8px;
-
         -webkit-print-color-adjust:exact;
         print-color-adjust:exact;
     }
 
     .tabela-grupos td{
         padding:6px;
-
         font-size:8px;
     }
 
     .integrante-semestre{
         padding:2px 4px;
-
         font-size:7px;
     }
 
@@ -401,7 +343,6 @@
     }
 }
 
-/* RESPONSIVO */
 
 @media(max-width:750px){
 

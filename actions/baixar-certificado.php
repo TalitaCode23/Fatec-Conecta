@@ -9,14 +9,11 @@ if (!isset($_SESSION['usuario_id'])) {
     exit();
 }
 
-
 require_once "../config/conexao.php";
 require_once "../vendor/autoload.php";
 
-
 use Dompdf\Dompdf;
 use Dompdf\Options;
-
 
 $usuarioId = (int) $_SESSION['usuario_id'];
 
@@ -25,7 +22,6 @@ $certificadoId = filter_input(
     'id',
     FILTER_VALIDATE_INT
 );
-
 
 if (!$certificadoId) {
 
@@ -50,7 +46,9 @@ $sql = $pdo->prepare("
         e.nome AS evento_nome,
         e.data_evento,
         e.carga_horaria,
-        e.texto_certificado
+        e.texto_certificado,
+        coord.nome AS coordenador_nome,
+        curso.nome AS coordenador_curso
 
     FROM certificados AS c
 
@@ -59,6 +57,12 @@ $sql = $pdo->prepare("
 
     INNER JOIN eventos AS e
         ON e.id = c.evento_id
+
+    LEFT JOIN usuarios AS coord
+    ON coord.id = e.coordenador_certificado_id
+
+    LEFT JOIN cursos AS curso
+    ON curso.id = coord.curso_id
 
     INNER JOIN inscricoes AS i
         ON i.usuario_id = c.usuario_id
@@ -134,6 +138,20 @@ $dataEmissao = date(
 
 $cargaHoraria =
     (int) $certificado['carga_horaria'];
+
+$nomeCoordenador = htmlspecialchars(
+    $certificado['coordenador_nome']
+        ?? 'Coordenador não informado',
+    ENT_QUOTES,
+    'UTF-8'
+);
+
+$cursoCoordenador = htmlspecialchars(
+    $certificado['coordenador_curso']
+        ?? 'Curso não informado',
+    ENT_QUOTES,
+    'UTF-8'
+);
 
 
 if ($cargaHoraria > 0) {
@@ -540,26 +558,29 @@ $html .= <<<HTML
 
         <div class="assinatura-direita">
 
+        <div class="linha-assinatura"></div>
 
-            <div class="linha-assinatura"></div>
+        <div class="tipo-assinatura">
 
-
-            <div class="tipo-assinatura">
-
-                ALUNO(A) PARTICIPANTE
-
-            </div>
-
-
-            <div class="nome-assinatura">
-
-                {$nomeAluno}
-
-            </div>
-
+             COORDENAÇÃO DO CURSO
 
         </div>
 
+    <div class="nome-assinatura">
+
+        {$nomeCoordenador}
+
+        <br>
+
+        Coordenador do curso de
+
+        <br>
+
+        {$cursoCoordenador}
+
+    </div>
+
+    </div>
 
     </div>
 

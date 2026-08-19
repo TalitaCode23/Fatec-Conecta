@@ -13,50 +13,111 @@ $usuarioId = (int) $_SESSION['usuario_id'];
 
 $sql = $pdo->prepare("
     SELECT
-        id,
-        nome,
-        email,
-        perfil,
-        criado_em
-    FROM usuarios
-    WHERE id = ?
+        u.id,
+        u.nome,
+        u.email,
+        u.perfil,
+        u.criado_em,
+        u.curso_id,
+        c.nome AS curso_nome
+
+    FROM usuarios AS u
+
+    LEFT JOIN cursos AS c
+        ON c.id = u.curso_id
+
+    WHERE u.id = ?
+
     LIMIT 1
 ");
 
-$sql->execute([$usuarioId]);
+$sql->execute([
+    $usuarioId
+]);
 
-$usuario = $sql->fetch(PDO::FETCH_ASSOC);
+$usuario = $sql->fetch(
+    PDO::FETCH_ASSOC
+);
 
 if (!$usuario) {
+
     session_destroy();
+
     header("Location: ../login.php");
+
     exit();
 }
 
 $iniciais = '';
 
 $partesNome = array_filter(
-    explode(' ', trim($usuario['nome']))
+    explode(
+        ' ',
+        trim($usuario['nome'])
+    )
 );
 
 if (!empty($partesNome)) {
 
     $iniciais .= mb_strtoupper(
-        mb_substr(reset($partesNome), 0, 1)
+        mb_substr(
+            reset($partesNome),
+            0,
+            1
+        )
     );
 
     if (count($partesNome) > 1) {
+
         $iniciais .= mb_strtoupper(
-            mb_substr(end($partesNome), 0, 1)
+            mb_substr(
+                end($partesNome),
+                0,
+                1
+            )
         );
     }
 }
 
 $nomePerfil = match ($usuario['perfil']) {
-    'professor' => 'Professor',
-    'coordenador' => 'Coordenador',
-    default => 'Aluno'
+
+    'professor' =>
+        'Professor',
+
+    'coordenador' =>
+        'Coordenador',
+
+    default =>
+        'Aluno'
+
 };
+
+$cargoCompleto = $nomePerfil;
+
+if (
+    in_array(
+        $usuario['perfil'],
+        ['professor', 'coordenador'],
+        true
+    ) &&
+    !empty($usuario['curso_nome'])
+) {
+
+    if (
+        $usuario['perfil'] === 'coordenador'
+    ) {
+
+        $cargoCompleto =
+            'Coordenador do curso de '
+            . $usuario['curso_nome'];
+
+    } else {
+
+        $cargoCompleto =
+            'Professor do curso de '
+            . $usuario['curso_nome'];
+    }
+}
 
 ?>
 
@@ -71,7 +132,9 @@ $nomePerfil = match ($usuario['perfil']) {
         name="viewport"
         content="width=device-width, initial-scale=1.0">
 
-    <title>Meu Perfil | FATEC Conecta</title>
+    <title>
+        Meu Perfil | FATEC Conecta
+    </title>
 
     <link
         rel="stylesheet"
@@ -103,7 +166,9 @@ $nomePerfil = match ($usuario['perfil']) {
                 Minha conta
             </span>
 
-            <h1>Meu Perfil</h1>
+            <h1>
+                Meu Perfil
+            </h1>
 
             <p>
                 Consulte e gerencie as informações da sua conta.
@@ -111,7 +176,10 @@ $nomePerfil = match ($usuario['perfil']) {
 
         </section>
 
-        <?php if (isset($_GET['atualizado'])): ?>
+
+        <?php if (
+            isset($_GET['atualizado'])
+        ): ?>
 
             <div class="mensagem sucesso">
 
@@ -123,7 +191,10 @@ $nomePerfil = match ($usuario['perfil']) {
 
         <?php endif; ?>
 
-        <?php if (isset($_GET['senha_alterada'])): ?>
+
+        <?php if (
+            isset($_GET['senha_alterada'])
+        ): ?>
 
             <div class="mensagem sucesso">
 
@@ -135,33 +206,46 @@ $nomePerfil = match ($usuario['perfil']) {
 
         <?php endif; ?>
 
+
         <section class="perfil-container">
 
             <aside class="perfil-resumo">
 
                 <div class="perfil-avatar">
 
-                    <?= htmlspecialchars($iniciais) ?>
+                    <?= htmlspecialchars(
+                        $iniciais
+                    ) ?>
 
                 </div>
 
+
                 <h2>
 
-                    <?= htmlspecialchars($usuario['nome']) ?>
+                    <?= htmlspecialchars(
+                        $usuario['nome']
+                    ) ?>
 
                 </h2>
 
+
                 <span class="perfil-tipo">
 
-                    <?= htmlspecialchars($nomePerfil) ?>
+                    <?= htmlspecialchars(
+                        $cargoCompleto
+                    ) ?>
 
                 </span>
 
+
                 <p>
 
-                    <?= htmlspecialchars($usuario['email']) ?>
+                    <?= htmlspecialchars(
+                        $usuario['email']
+                    ) ?>
 
                 </p>
+
 
                 <div class="perfil-desde">
 
@@ -173,7 +257,9 @@ $nomePerfil = match ($usuario['perfil']) {
 
                         <?= date(
                             'd/m/Y',
-                            strtotime($usuario['criado_em'])
+                            strtotime(
+                                $usuario['criado_em']
+                            )
                         ) ?>
 
                     </strong>
@@ -182,7 +268,9 @@ $nomePerfil = match ($usuario['perfil']) {
 
             </aside>
 
+
             <div class="perfil-conteudo">
+
 
                 <section class="perfil-card">
 
@@ -190,13 +278,16 @@ $nomePerfil = match ($usuario['perfil']) {
 
                         <div>
 
-                            <h2>Informações pessoais</h2>
+                            <h2>
+                                Informações pessoais
+                            </h2>
 
                             <p>
                                 Dados cadastrados na sua conta.
                             </p>
 
                         </div>
+
 
                         <a
                             href="editar-perfil.php"
@@ -210,62 +301,117 @@ $nomePerfil = match ($usuario['perfil']) {
 
                     </div>
 
+
                     <div class="dados-grid">
 
-                        <div class="campo-dado">
-
-                            <span>Nome completo</span>
-
-                            <strong>
-
-                                <?= htmlspecialchars($usuario['nome']) ?>
-
-                            </strong>
-
-                        </div>
 
                         <div class="campo-dado">
 
-                            <span>E-mail</span>
+                            <span>
+                                Nome completo
+                            </span>
 
                             <strong>
 
-                                <?= htmlspecialchars($usuario['email']) ?>
-
-                            </strong>
-
-                        </div>
-
-                        <div class="campo-dado">
-
-                            <span>Tipo de usuário</span>
-
-                            <strong>
-
-                                <?= htmlspecialchars($nomePerfil) ?>
-
-                            </strong>
-
-                        </div>
-
-                        <div class="campo-dado">
-
-                            <span>Data de cadastro</span>
-
-                            <strong>
-
-                                <?= date(
-                                    'd/m/Y H:i',
-                                    strtotime($usuario['criado_em'])
+                                <?= htmlspecialchars(
+                                    $usuario['nome']
                                 ) ?>
 
                             </strong>
 
                         </div>
 
+
+                        <div class="campo-dado">
+
+                            <span>
+                                E-mail
+                            </span>
+
+                            <strong>
+
+                                <?= htmlspecialchars(
+                                    $usuario['email']
+                                ) ?>
+
+                            </strong>
+
+                        </div>
+
+
+                        <div class="campo-dado">
+
+                            <span>
+                                Cargo
+                            </span>
+
+                            <strong>
+
+                                <?= htmlspecialchars(
+                                    $cargoCompleto
+                                ) ?>
+
+                            </strong>
+
+                        </div>
+
+
+                        <?php if (
+                            in_array(
+                                $usuario['perfil'],
+                                ['professor', 'coordenador'],
+                                true
+                            )
+                        ): ?>
+
+                            <div class="campo-dado">
+
+                                <span>
+                                    Curso
+                                </span>
+
+                                <strong>
+
+                                    <?= !empty(
+                                        $usuario['curso_nome']
+                                    )
+                                        ? htmlspecialchars(
+                                            $usuario['curso_nome']
+                                        )
+                                        : 'Não informado'
+                                    ?>
+
+                                </strong>
+
+                            </div>
+
+                        <?php endif; ?>
+
+
+                        <div class="campo-dado">
+
+                            <span>
+                                Data de cadastro
+                            </span>
+
+                            <strong>
+
+                                <?= date(
+                                    'd/m/Y H:i',
+                                    strtotime(
+                                        $usuario['criado_em']
+                                    )
+                                ) ?>
+
+                            </strong>
+
+                        </div>
+
+
                     </div>
 
                 </section>
+
 
                 <section class="perfil-card seguranca-card">
 
@@ -279,15 +425,19 @@ $nomePerfil = match ($usuario['perfil']) {
 
                         <div>
 
-                            <h2>Segurança</h2>
+                            <h2>
+                                Segurança
+                            </h2>
 
                             <p>
-                                Mantenha sua senha atualizada para proteger sua conta.
+                                Mantenha sua senha atualizada
+                                para proteger sua conta.
                             </p>
 
                         </div>
 
                     </div>
+
 
                     <a
                         href="alterar-senha.php"

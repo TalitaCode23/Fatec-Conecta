@@ -35,6 +35,28 @@ unset($_SESSION['dados_evento']);
 $tipoInscricaoSelecionado =
     $dados['tipo_inscricao'] ?? 'Simples';
 
+$sqlCoordenadores = $pdo->query("
+    SELECT
+        u.id,
+        u.nome,
+        c.nome AS curso_nome
+
+    FROM usuarios AS u
+
+    LEFT JOIN cursos AS c
+        ON c.id = u.curso_id
+
+    WHERE u.perfil = 'coordenador'
+
+    ORDER BY
+        c.nome,
+        u.nome
+");
+
+$coordenadores = $sqlCoordenadores->fetchAll(
+    PDO::FETCH_ASSOC
+);
+
 ?>
 
 <!DOCTYPE html>
@@ -408,6 +430,63 @@ $tipoInscricaoSelecionado =
 
     <div class="form-group">
 
+    <label for="coordenador_certificado_id">
+        Coordenador responsável pelo certificado
+    </label>
+
+    <select
+        id="coordenador_certificado_id"
+        name="coordenador_certificado_id">
+
+        <option value="">
+            Selecione o coordenador
+        </option>
+
+        <?php foreach ($coordenadores as $coordenador): ?>
+
+            <option
+                value="<?= (int) $coordenador['id'] ?>"
+                <?= (
+                    (string) (
+                        $dados['coordenador_certificado_id']
+                        ?? ''
+                    )
+                    ===
+                    (string) $coordenador['id']
+                )
+                    ? 'selected'
+                    : ''
+                ?>>
+
+                <?= htmlspecialchars(
+                    $coordenador['nome']
+                ) ?>
+
+                <?php if (
+                    !empty($coordenador['curso_nome'])
+                ): ?>
+
+                    —
+                    <?= htmlspecialchars(
+                        $coordenador['curso_nome']
+                    ) ?>
+
+                <?php endif; ?>
+
+            </option>
+
+        <?php endforeach; ?>
+
+    </select>
+
+    <small>
+        Selecione o coordenador do curso
+        responsável pelo certificado.
+    </small>
+</div>
+
+    <div class="form-group">
+
         <label for="carga_horaria">
             Carga Horária
         </label>
@@ -522,30 +601,40 @@ const cargaHoraria =
 const textoCertificado =
     document.getElementById('texto_certificado');
 
+const coordenadorCertificado =
+    document.getElementById('coordenador_certificado_id');
+
 
 function atualizarCamposCertificado() {
 
     if (certificadoSim.checked) {
 
-        camposCertificado.classList.add('visivel');
+        camposCertificado.classList.add(
+            'visivel'
+        );
 
         cargaHoraria.required = true;
 
+        coordenadorCertificado.required = true;
+
     } else {
 
-
-        camposCertificado.classList.remove('visivel');
+        camposCertificado.classList.remove(
+            'visivel'
+        );
 
         cargaHoraria.required = false;
 
+        coordenadorCertificado.required = false;
+
         cargaHoraria.value = '';
+
+        coordenadorCertificado.value = '';
 
         if (textoCertificado) {
             textoCertificado.value = '';
         }
-
     }
-
 }
 
 certificadoSim.addEventListener(

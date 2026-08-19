@@ -54,16 +54,6 @@ if ($token === '') {
         $usuarioId =
             (int) $_SESSION['usuario_id'];
 
-        /*
-        |--------------------------------------------------------------------------
-        | Localizar QR ativo e ainda válido
-        |--------------------------------------------------------------------------
-        |
-        | A comparação usa NOW() do próprio MySQL.
-        | Isso evita problemas de horário entre PHP e banco.
-        |--------------------------------------------------------------------------
-        */
-
         $sqlQr = $pdo->prepare("
             SELECT
 

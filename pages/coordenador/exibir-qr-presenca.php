@@ -147,10 +147,6 @@ if ($qrAtivo) {
 /*
 | Montar URL que será lida pelo celular
 |
-|
-| IMPORTANTE:
-| usamos o mesmo HOST utilizado para abrir o sistema.
-|
 | Se o computador estiver acessando:
 |
 | http://192.168.0.15/fatec-conecta/
@@ -160,7 +156,7 @@ if ($qrAtivo) {
 
 $protocolo = 'http';
 
-$host = '192.168.1.103';
+$host = '192.168.1.102';
 
 $urlPresenca =
     $protocolo

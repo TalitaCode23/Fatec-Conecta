@@ -31,12 +31,6 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit();
 }
 
-/*
-|--------------------------------------------------------------------------
-| Receber dados
-|--------------------------------------------------------------------------
-*/
-
 $eventoId = filter_input(
     INPUT_POST,
     'evento_id',
@@ -91,12 +85,6 @@ if (
     $quantidadeGrupo = 4;
 }
 
-/*
-|--------------------------------------------------------------------------
-| Validar salas
-|--------------------------------------------------------------------------
-*/
-
 $salasSelecionadas = [];
 
 if (is_array($salasRecebidas)) {
@@ -127,12 +115,6 @@ if (
     exit();
 }
 
-/*
-|--------------------------------------------------------------------------
-| Buscar evento
-|--------------------------------------------------------------------------
-*/
-
 $sqlEvento = $pdo->prepare("
     SELECT
         id,
@@ -155,12 +137,6 @@ if (!$evento) {
     header("Location: gerenciar-eventos.php?erro=evento");
     exit();
 }
-
-/*
-|--------------------------------------------------------------------------
-| Buscar inscritos
-|--------------------------------------------------------------------------
-*/
 
 $sqlInscritos = $pdo->prepare("
     SELECT
@@ -196,12 +172,6 @@ if (empty($inscritos)) {
 
     exit();
 }
-
-/*
-|--------------------------------------------------------------------------
-| Funções auxiliares
-|--------------------------------------------------------------------------
-*/
 
 function normalizarSemestre(?string $semestre): string
 {
@@ -239,11 +209,6 @@ function obterNomeOrganizacao(string $organizacao): string
     };
 }
 
-/*
-|--------------------------------------------------------------------------
-| Gerar grupos mistos
-|--------------------------------------------------------------------------
-*/
 
 function gerarGruposMistos(
     array $inscritos,
@@ -268,10 +233,6 @@ function gerarGruposMistos(
     }
 
     unset($alunos);
-
-    /*
-    Semestres com maior quantidade são distribuídos primeiro.
-    */
 
     uasort(
         $alunosPorSemestre,
@@ -303,11 +264,6 @@ function gerarGruposMistos(
 
             $gruposPossiveis = [];
 
-            /*
-            Prioridade:
-            grupo com espaço e sem aluno daquele semestre.
-            */
-
             foreach ($grupos as $indice => $grupo) {
 
                 $temEspaco =
@@ -327,11 +283,6 @@ function gerarGruposMistos(
                         count($grupo['integrantes']);
                 }
             }
-
-            /*
-            Caso todos já tenham esse semestre,
-            utiliza qualquer grupo com espaço.
-            */
 
             if (empty($gruposPossiveis)) {
 
@@ -390,12 +341,6 @@ function gerarGruposMistos(
     return $grupos;
 }
 
-/*
-|--------------------------------------------------------------------------
-| Aplicar organização
-|--------------------------------------------------------------------------
-*/
-
 $listaOrganizada = $inscritos;
 $grupos = [];
 
@@ -441,12 +386,6 @@ if ($organizacao === 'alfabetica') {
         $quantidadeGrupo
     );
 }
-
-/*
-|--------------------------------------------------------------------------
-| Distribuir grupos entre as salas
-|--------------------------------------------------------------------------
-*/
 
 $totalInscritos = count($inscritos);
 $totalGrupos = count($grupos);

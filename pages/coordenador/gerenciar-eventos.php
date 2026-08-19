@@ -374,8 +374,6 @@ $eventos = $sql->fetchAll(PDO::FETCH_ASSOC);
 
 </div>
 
-<!-- MODAL DE EXCLUSÃO -->
-
 <div
     id="modalExclusao"
     class="modal-exclusao"
@@ -497,12 +495,6 @@ if (campoPesquisa) {
 
     });
 }
-
-/*
-|--------------------------------------------------------------------------
-| Modal de exclusão
-|--------------------------------------------------------------------------
-*/
 
 const modalExclusao =
     document.getElementById('modalExclusao');

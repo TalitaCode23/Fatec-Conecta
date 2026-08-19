@@ -1,5 +1,4 @@
 *{
-
     margin:0;
     padding:0;
     box-sizing:border-box;
@@ -8,215 +7,141 @@
 }
 
 body{
-
     background:#f5f6fa;
 
 }
 
 .layout{
-
     display:flex;
-
     min-height:100vh;
 
 }
 
 .sidebar{
-
     width:260px;
-
     min-height:100vh;
     height:100vh;
-
     position:fixed;
     top:0;
     left:0;
-
     background:#b80000da;
-
     padding:25px;
-
     display:flex;
     flex-direction:column;
-
     overflow-y:auto;
 
 }
 
 .sidebar-logo{
-
     display:flex;
-
     justify-content:center;
-
     align-items:center;
-
     margin-top:-40px;
-
     margin-bottom:10px;
-
 }
 
 .sidebar-logo img{
-
     width:220px;
-
     height:auto;
-
 }
 
 .sidebar ul{
-
     list-style:none;
-
 }
 
 .sidebar li{
-
     margin-bottom:10px;
 
 }
 
 .sidebar li a{
-
     display:flex;
-
     align-items:center;
-
     gap:12px;
-
     color:white;
-
     text-decoration:none;
-
     padding:14px 18px;
-
     border-radius:12px;
-
     transition:.3s;
-
     font-size:14px;
-
 }
 
 .sidebar li a:hover{
-
     background:rgba(255,255,255,.15);
 
 }
 
 .sidebar .ativo a{
-
     background:white;
-
     color:#b80000;
-
     font-weight:bold;
-
 }
 
 .ativo{
-
     font-weight:bold;
 
 }
 
 .conteudo{
-
     flex:1;
-
     margin-left:260px;
-
     padding:30px;
-
     min-width:0;
-
 }
 
 header{
-
     display:flex;
-
     justify-content:space-between;
-
     align-items:center;
-
     background:white;
-
     padding:20px;
-
     border-radius:15px;
-
     box-shadow:0 3px 10px rgba(0,0,0,.08);
-
 }
 
 .logo{
-
     width:170px;
 
 }
 
 .usuario{
-
     font-size:18px;
 
 }
 
 .cards{
-
     display:flex;
-
     gap:25px;
-
     margin-top:30px;
 
 }
 
 .card{
-
     flex:1;
-
     background:white;
-
     padding:25px;
-
     border-radius:15px;
-
     text-align:center;
-
     box-shadow:0 3px 10px rgba(0,0,0,.08);
-
 }
 
 .card h3{
-
     color:#666;
-
     margin-bottom:15px;
 
 }
 
 .card span{
-
     font-size:40px;
-
     color:#0d0955;
-
     font-weight:bold;
 
 }
 
 .calendario{
-
     margin-top:40px;
-
     background:white;
-
     border-radius:15px;
-
     padding:25px;
-
     box-shadow:0 3px 10px rgba(0,0,0,.08);
-
 }

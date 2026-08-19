@@ -35,14 +35,18 @@ if (!$eventoId) {
 
 $sql = $pdo->prepare("
     SELECT
-        id,
-        nome,
-        descricao,
-        tipo,
-        data_evento,
-        horario,
-        data_limite,
-        tipo_inscricao
+    id,
+    nome,
+    descricao,
+    tipo,
+    data_evento,
+    horario,
+    data_limite,
+    tipo_inscricao,
+    certificado,
+    coordenador_certificado_id,
+    carga_horaria,
+    texto_certificado
     FROM eventos
     WHERE id = ?
     LIMIT 1
@@ -69,6 +73,32 @@ if (!empty($dados)) {
 
 $tipoInscricaoSelecionado =
     $evento['tipo_inscricao'] ?? 'Simples';
+
+$certificadoSelecionado =
+    (int) ($evento['certificado'] ?? 0);
+
+$sqlCoordenadores = $pdo->query("
+    SELECT
+        u.id,
+        u.nome,
+        c.nome AS curso_nome
+
+    FROM usuarios u
+
+    LEFT JOIN cursos c
+        ON c.id = u.curso_id
+
+    WHERE u.perfil = 'coordenador'
+
+    ORDER BY
+        c.nome,
+        u.nome
+");
+
+$coordenadores =
+    $sqlCoordenadores->fetchAll(
+        PDO::FETCH_ASSOC
+    );
 
 ?>
 
@@ -284,6 +314,163 @@ $tipoInscricaoSelecionado =
                     </small>
 
                 </div>
+                <div class="form-group">
+
+    <label>
+        Emitir certificado?
+    </label>
+
+    <div class="radio-group">
+
+        <label class="radio-card">
+
+            <input
+                type="radio"
+                name="certificado"
+                value="1"
+                id="certificadoSim"
+                <?= $certificadoSelecionado === 1
+                    ? 'checked'
+                    : '' ?>>
+
+            <span>
+
+                <strong>Sim</strong>
+
+                <small>
+                    O evento emitirá certificados.
+                </small>
+
+            </span>
+
+        </label>
+
+        <label class="radio-card">
+
+            <input
+                type="radio"
+                name="certificado"
+                value="0"
+                id="certificadoNao"
+                <?= $certificadoSelecionado === 0
+                    ? 'checked'
+                    : '' ?>>
+
+            <span>
+
+                <strong>Não</strong>
+
+                <small>
+                    O evento não emitirá certificados.
+                </small>
+
+            </span>
+
+        </label>
+
+    </div>
+
+</div>
+
+
+<div
+    id="camposCertificado"
+    class="campos-certificado">
+
+    <div class="form-group">
+
+        <label for="coordenador_certificado_id">
+
+            Coordenador responsável
+
+        </label>
+
+        <select
+            id="coordenador_certificado_id"
+            name="coordenador_certificado_id">
+
+            <option value="">
+
+                Selecione
+
+            </option>
+
+            <?php foreach ($coordenadores as $coordenador): ?>
+
+                <option
+                    value="<?= (int) $coordenador['id'] ?>"
+                    <?= (
+                        (string)
+                        ($evento['coordenador_certificado_id'] ?? '')
+                        ===
+                        (string)
+                        $coordenador['id']
+                    )
+                        ? 'selected'
+                        : '' ?>>
+
+                    <?= htmlspecialchars(
+                        $coordenador['nome']
+                    ) ?>
+
+                    <?php if (
+                        !empty(
+                            $coordenador['curso_nome']
+                        )
+                    ): ?>
+
+                        —
+                        <?= htmlspecialchars(
+                            $coordenador['curso_nome']
+                        ) ?>
+
+                    <?php endif; ?>
+
+                </option>
+
+            <?php endforeach; ?>
+
+        </select>
+
+    </div>
+
+    <div class="form-group">
+
+        <label for="carga_horaria">
+
+            Carga Horária
+
+        </label>
+
+        <input
+            type="number"
+            min="1"
+            id="carga_horaria"
+            name="carga_horaria"
+            value="<?= htmlspecialchars(
+                $evento['carga_horaria'] ?? ''
+            ) ?>">
+
+    </div>
+
+    <div class="form-group">
+
+        <label for="texto_certificado">
+
+            Texto Complementar
+
+        </label>
+
+        <textarea
+            id="texto_certificado"
+            name="texto_certificado"
+            rows="4"><?= htmlspecialchars(
+                $evento['texto_certificado'] ?? ''
+            ) ?></textarea>
+
+    </div>
+
+</div>
 
                 <div class="form-group">
 
@@ -394,12 +581,53 @@ function atualizarDataLimite() {
     }
 }
 
-dataEvento.addEventListener(
-    'change',
-    atualizarDataLimite
-);
+dataEvento.addEventListener('change',atualizarDataLimite);
 
 atualizarDataLimite();
+
+const certificadoSim =
+document.getElementById('certificadoSim');
+
+const certificadoNao =
+document.getElementById('certificadoNao');
+
+const camposCertificado =
+document.getElementById('camposCertificado');
+
+const cargaHoraria =
+document.getElementById('carga_horaria');
+
+const coordenadorCertificado =
+document.getElementById('coordenador_certificado_id');
+
+
+function atualizarCamposCertificado() {
+
+    if (certificadoSim.checked) {
+
+        camposCertificado.style.display =
+            'block';
+
+        cargaHoraria.required = true;
+
+        coordenadorCertificado.required = true;
+
+    } else {
+
+        camposCertificado.style.display =
+            'none';
+
+        cargaHoraria.required = false;
+
+        coordenadorCertificado.required = false;
+    }
+}
+
+certificadoSim.addEventListener('change',atualizarCamposCertificado);
+
+certificadoNao.addEventListener('change',atualizarCamposCertificado);
+
+atualizarCamposCertificado();
 
 </script>
 
