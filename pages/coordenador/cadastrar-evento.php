@@ -485,6 +485,52 @@ $coordenadores = $sqlCoordenadores->fetchAll(
     </small>
 </div>
 
+<div class="form-group">
+
+    <label>
+        Certificado com assinatura digital?
+    </label>
+
+    <div class="radio-group">
+
+        <label class="radio-card">
+
+            <input
+                type="radio"
+                name="assinatura_digital"
+                value="1"
+                id="assinaturaSim">
+
+            <span>
+                <strong>Sim</strong>
+                <small>
+                    O certificado exibirá as assinaturas digitais do diretor e do coordenador.
+                </small>
+            </span>
+
+        </label>
+
+        <label class="radio-card">
+
+            <input
+                type="radio"
+                name="assinatura_digital"
+                value="0"
+                id="assinaturaNao"
+                checked>
+
+            <span>
+                <strong>Não</strong>
+                <small>
+                    O certificado será gerado sem imagens de assinatura.
+                </small>
+            </span>
+
+        </label>
+
+    </div>
+
+</div>
     <div class="form-group">
 
         <label for="carga_horaria">
@@ -520,7 +566,6 @@ $coordenadores = $sqlCoordenadores->fetchAll(
     </div>
 
 </div>
-
                 <div class="form-actions">
 
                     <a
@@ -603,6 +648,12 @@ const textoCertificado =
 
 const coordenadorCertificado =
     document.getElementById('coordenador_certificado_id');
+
+const assinaturaSim =
+    document.getElementById('assinaturaSim');
+
+const assinaturaNao =
+    document.getElementById('assinaturaNao');
 
 
 function atualizarCamposCertificado() {
